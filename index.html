@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Quiz CNXHKH" />
+  <meta name="description" content="Web quiz ôn tập 250 câu trắc nghiệm Chủ nghĩa xã hội khoa học (tối ưu cho điện thoại)." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-size='34' fill='white' font-family='sans-serif' font-weight='bold'%3EQ%3C/text%3E%3C/svg%3E" />
+  <title>Ôn Tập 250 Câu Trắc Nghiệm CNXHKH</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f3f6fb;
+      --card: #ffffff;
+      --secondary: #eef2f7;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --link: #1d4ed8;
+      --code-foreground: #0f172a;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --background: #0b1120;
+      --card: #131c31;
+      --secondary: #1e293b;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --border: #334155;
+      --card-border: #1e293b;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --link: #60a5fa;
+      --code-foreground: #e2e8f0;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+      color-scheme: dark;
+    }
+    html, body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+    .opt-btn { min-height: 46px; touch-action: manipulation; }
+    button { touch-action: manipulation; }
+    select, input { font-size: 16px; }
+    @media (min-width: 640px) { select, input { font-size: 0.875rem; } }
+    .tint-success { background: color-mix(in srgb, var(--success) 13%, transparent); border-color: color-mix(in srgb, var(--success) 55%, var(--border)); }
+    .tint-error   { background: color-mix(in srgb, var(--error) 13%, transparent); border-color: color-mix(in srgb, var(--error) 55%, var(--border)); }
+    .tint-warning { background: color-mix(in srgb, var(--warning) 14%, transparent); border-color: color-mix(in srgb, var(--warning) 50%, var(--border)); }
+    .tint-primary { background: color-mix(in srgb, var(--primary) 12%, transparent); border-color: color-mix(in srgb, var(--primary) 50%, var(--border)); }
+    .opt-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--primary) 8%, var(--card)); border-color: color-mix(in srgb, var(--primary) 45%, var(--border)); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="min-w-0 space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]">Ngân Hàng 250 Câu Trắc Nghiệm CNXHKH</h1>
+            <span class="text-xs font-medium px-2 py-0.5 rounded-full border tint-success text-[var(--success)]">Đã đối chiếu 4 file</span>
+          </div>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+            100% câu hỏi gốc từ <code class="font-mono text-xs text-[var(--code-foreground)]">2._Câu_hỏi_CNXH_(1).xlsx</code>, đối chiếu với <code class="font-mono text-xs text-[var(--code-foreground)]">Đáp_án_CNXH.xlsx</code>, <code class="font-mono text-xs text-[var(--code-foreground)]">Trắc-nghiệm-CNXHKH-hoàn-chỉnh.docx</code>, giáo trình và kết quả Form 30 câu.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-theme" title="Đổi giao diện Sáng / Tối" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] transition whitespace-nowrap">
+            🌙 Tối
+          </button>
+          <button id="btn-export-csv" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] transition whitespace-nowrap">
+            Tải CSV đáp án
+          </button>
+          <button id="btn-reset" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] transition whitespace-nowrap">
+            Xóa tiến độ
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-[var(--card-border)]">
+        <div class="rounded-lg bg-[var(--secondary)] px-3 py-2">
+          <div class="text-xs text-[var(--muted-foreground)]">Đã hoàn thành</div>
+          <div id="kpi-answered" class="text-base font-bold tabular-nums text-[var(--foreground)]">0 / 250</div>
+        </div>
+        <div class="rounded-lg bg-[var(--secondary)] px-3 py-2">
+          <div class="text-xs text-[var(--muted-foreground)]">Độ chính xác</div>
+          <div id="kpi-accuracy" class="text-base font-bold tabular-nums text-[var(--foreground)]">—</div>
+        </div>
+        <div class="rounded-lg bg-[var(--secondary)] px-3 py-2">
+          <div class="text-xs text-[var(--muted-foreground)]">Câu làm sai</div>
+          <div id="kpi-wrong" class="text-base font-bold tabular-nums text-[var(--error)]">0</div>
+        </div>
+        <div class="rounded-lg bg-[var(--secondary)] px-3 py-2">
+          <div class="text-xs text-[var(--muted-foreground)]">Đã đánh dấu</div>
+          <div id="kpi-flagged" class="text-base font-bold tabular-nums text-[var(--warning)]">0</div>
+        </div>
+      </div>
+
+      <!-- Mode tabs -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1" role="tablist">
+        <button data-mode="practice" class="mode-tab text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg border whitespace-nowrap transition">
+          Luyện tập (xem ngay)
+        </button>
+        <button data-mode="exam" class="mode-tab text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg border whitespace-nowrap transition">
+          Thi thử (chấm cuối bài)
+        </button>
+        <button data-mode="reference" class="mode-tab text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg border whitespace-nowrap transition">
+          Bảng 250 đáp án &amp; Câu lệch
+        </button>
+      </div>
+    </header>
+
+    <!-- Filter bar -->
+    <section id="filter-section" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+      <div class="flex items-center justify-between gap-2 sm:hidden">
+        <span class="text-xs font-semibold text-[var(--foreground)]">Bộ lọc (<span id="filter-count-mobile">250</span> câu)</span>
+        <button id="btn-toggle-filters" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--link)]">
+          Ẩn / Hiện lọc
+        </button>
+      </div>
+      <div id="filter-body" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+        <label class="sm:col-span-4 block space-y-1">
+          <span class="text-xs text-[var(--muted-foreground)]">Chương</span>
+          <select id="sel-chapter" class="w-full text-xs sm:text-sm rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-2.5 py-1.5"></select>
+        </label>
+        <label class="sm:col-span-3 block space-y-1">
+          <span class="text-xs text-[var(--muted-foreground)]">Chặng câu (STT)</span>
+          <select id="sel-range" class="w-full text-xs sm:text-sm rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-2.5 py-1.5">
+            <option value="all">Toàn bộ (1–250)</option>
+            <option value="1-50">Chặng 1 (STT 1–50)</option>
+            <option value="51-100">Chặng 2 (STT 51–100)</option>
+            <option value="101-150">Chặng 3 (STT 101–150)</option>
+            <option value="151-200">Chặng 4 (STT 151–200)</option>
+            <option value="201-250">Chặng 5 (STT 201–250)</option>
+          </select>
+        </label>
+        <label class="sm:col-span-3 block space-y-1">
+          <span class="text-xs text-[var(--muted-foreground)]">Nhóm ôn tập</span>
+          <select id="sel-tag" class="w-full text-xs sm:text-sm rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-2.5 py-1.5">
+            <option value="all">Tất cả câu hỏi</option>
+            <option value="disputed">Câu lệch / Hiệu chỉnh / Lưu ý (13)</option>
+            <option value="form">Đề kiểm tra Form 30 câu (29)</option>
+            <option value="form_fix">Câu lưu ý bài Form (2, 28, 29, 171)</option>
+            <option value="wrong">Câu đang làm sai</option>
+            <option value="unanswered">Câu chưa làm</option>
+            <option value="bookmarked">Câu đã đánh dấu</option>
+          </select>
+        </label>
+        <div class="sm:col-span-2 flex gap-1.5">
+          <button id="btn-shuffle-q" title="Đảo thứ tự câu hỏi" class="flex-1 text-xs px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--foreground)] hover:opacity-90 transition whitespace-nowrap">
+            Đảo câu
+          </button>
+          <button id="btn-shuffle-opt" title="Bật/tắt đảo đáp án A-D" class="flex-1 text-xs px-2 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition whitespace-nowrap">
+            Đảo ĐA: Bật
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz View -->
+    <main id="quiz-view" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <div class="lg:col-span-8 space-y-3 min-w-0">
+        <!-- Exam bar -->
+        <div id="exam-banner" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs sm:text-sm flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span class="font-semibold">Chế độ Thi thử</span>
+            <span class="text-[var(--muted-foreground)]" id="exam-status">Đã chọn 0 / 0 câu</span>
+            <span id="exam-timer" class="font-mono tabular-nums text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--foreground)]">00:00</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-exam-30" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--secondary)]">Rút 30 câu</button>
+            <button id="btn-exam-50" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--secondary)]">Rút 50 câu</button>
+            <button id="btn-exam-submit" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">Nộp bài</button>
+          </div>
+        </div>
+
+        <!-- Exam Result Summary -->
+        <div id="exam-result" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3"></div>
+
+        <!-- Empty state -->
+        <div id="empty-state" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-8 text-center space-y-2">
+          <div class="text-sm font-semibold text-[var(--foreground)]">Không có câu hỏi nào khớp bộ lọc hiện tại.</div>
+          <p class="text-xs text-[var(--muted-foreground)]">Hãy đặt lại bộ lọc để tiếp tục ôn tập.</p>
+          <button id="btn-clear-filter" class="mt-2 text-xs px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)]">Xóa bộ lọc</button>
+        </div>
+
+        <!-- Question Card -->
+        <article id="question-card" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+            <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+              <span id="q-counter" class="text-xs font-bold tabular-nums px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--foreground)]">1 / 250</span>
+              <span id="q-stt" class="text-xs font-mono tabular-nums px-2 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)]">STT 1</span>
+              <span id="q-chapter" class="text-xs px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]"></span>
+              <span id="q-badge" class="hidden text-xs font-medium px-2 py-0.5 rounded-full border"></span>
+            </div>
+            <button id="btn-bookmark" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition whitespace-nowrap">
+              ☆ Đánh dấu
+            </button>
+          </div>
+
+          <h2 id="q-text" class="text-sm sm:text-base font-semibold leading-relaxed text-[var(--foreground)]"></h2>
+
+          <div id="q-options" class="space-y-2.5"></div>
+
+          <!-- Feedback box -->
+          <div id="q-feedback" class="hidden rounded-xl border p-3.5 sm:p-4 space-y-1.5 text-xs sm:text-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div id="fb-title" class="font-bold"></div>
+              <div id="fb-source" class="text-xs text-[var(--muted-foreground)] font-mono"></div>
+            </div>
+            <div id="fb-note" class="hidden text-xs sm:text-sm text-[var(--foreground)] leading-relaxed pt-1"></div>
+            <div id="fb-compare" class="hidden pt-1.5 mt-1.5 border-t border-[var(--card-border)] text-xs text-[var(--muted-foreground)]"></div>
+          </div>
+
+          <!-- Navigation -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--card-border)]">
+            <button id="btn-prev" class="text-xs sm:text-sm px-3 py-1.5 rounded-lg border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] disabled:opacity-40 transition">
+              ← Câu trước
+            </button>
+            <span class="hidden sm:inline text-xs text-[var(--muted-foreground)]">Phím tắt: A–D / 1–4 chọn · ←/→ chuyển · M đánh dấu</span>
+            <button id="btn-next" class="text-xs sm:text-sm font-medium px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-40 transition">
+              Câu tiếp →
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Navigator grid -->
+      <aside class="lg:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-xs sm:text-sm font-semibold text-[var(--foreground)]">Bảng câu (<span id="nav-total">250</span>)</h3>
+          <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block border tint-success"></span>Đúng</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block border tint-error"></span>Sai</span>
+          </div>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden">
+          <div id="nav-progress" class="h-full bg-[var(--primary)] transition-all" style="width:0%"></div>
+        </div>
+        <div id="nav-grid" class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-7 gap-1.5 max-h-[420px] overflow-y-auto pr-0.5"></div>
+      </aside>
+    </main>
+
+    <!-- Reference View -->
+    <section id="reference-view" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-[var(--foreground)]">Bảng tra đáp án 250 câu (<span id="ref-count">250</span> hiển thị)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Đúng theo thứ tự STT của <code class="font-mono text-xs text-[var(--code-foreground)]">2._Câu_hỏi_CNXH_(1).xlsx</code></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <select id="ref-filter" class="text-xs sm:text-sm rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-2.5 py-1.5">
+              <option value="all">Tất cả 250 câu</option>
+              <option value="disputed">Chỉ câu lệch / hiệu chỉnh / lưu ý (13)</option>
+              <option value="form">Chỉ đề Form 30 câu (29)</option>
+            </select>
+            <input id="ref-search" type="search" placeholder="Tìm từ khóa hoặc STT..." class="flex-1 sm:w-64 text-xs sm:text-sm rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-3 py-1.5" />
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-medium whitespace-nowrap">STT</th>
+                <th class="py-2 pr-3 font-medium min-w-[230px]">Câu hỏi</th>
+                <th class="py-2 pr-3 font-medium min-w-[200px]">Đáp án đúng nhất</th>
+                <th class="py-2 font-medium whitespace-nowrap">Đối chiếu</th>
+              </tr>
+            </thead>
+            <tbody id="ref-tbody" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const QUESTIONS = [{"id": 1, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Tính dân tộc của Nhà nước ta được thể hiện như thế nào dưới đây?", "opts": ["Nhà nước ta là Nhà nước của các dân tộc.", "Mỗi dân tộc có bản sắc riêng của mình.", "Nhà nước chăm lo lợi ích mọi mặt cho các dân tộc ở Việt Nam.", "Dân tộc nào cũng có chữ viết riêng."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #173 · DOCX Q46", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 2, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Những yếu tố tư tưởng XHCN được xuất hiện từ khi nào?", "opts": ["Chế độ tư bản chủ nghĩa ra đời.", "Sự xuất hiện chế độ tư hữu, xuất hiện giai cấp thống trị và bóc lột.", "Sự xuất hiện giai cấp công nhân.", "Thời cộng sản nguyên thủy."], "answer": 1, "status": "verified_both", "tags": ["form", "form_fix"], "source": "Excel #241 · DOCX Q238", "excel_ans": 1, "docx_ans": 1, "note": "Đã kiểm chứng trên đề Form 30 câu (Câu 1): Tránh chọn nhầm “Chế độ tư bản chủ nghĩa ra đời”. Cả 2 file đáp án và giáo trình đều chọn “Sự xuất hiện chế độ tư hữu, xuất hiện giai cấp thống trị và bóc lột.”"}, {"id": 3, "chapter": "Ch.7 · Gia đình", "q": "“Tư liệu sản xuất chuyển thành tài sản chung, thì gia đình cá thể sẽ không còn là đơn vị kinh tế xã hội nữa. Việc nuôi dạy con cái trở thành công việc của xã hội”. Phát biểu này của ai?", "opts": ["Hồ Chí Minh.", "C.Mác.", "V.I.Lênin.", "Ph.Ăngghen."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #256 · DOCX Q134", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 4, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Nội dung nào sau đây không thuộc nội dung bổ sung của Ph.Ăngghen và C.Mác vào chủ nghĩa xã hội khoa học thời kì 1848 đến Công xã Pari?", "opts": ["Tư tưởng xoá bỏ quan hệ sản xuất tư bản, xây dựng quan hệ sản xuất XHCN.", "Tư tưởng đập tan nhà nước tư sản, thiết lập chuyên chính vô sản.", "Tư tưởng sự kết hợp đấu tranh giai cấp vô sản với phong trào đấu tranh của nông dân.", "Tư tưởng xây dựng khối liên minh giai cấp công nhân và giai cấp nông dân."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #290 · DOCX Q128", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 5, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Chọn đáp án đúng nhất, giai cấp công nhân và nhân dân lao động sử dụng nhà nước của mình, do mình làm chủ như một công cụ có hiệu lực để:", "opts": ["Đập tan nhà nước tư bản, xây dựng nhà nước XHCN.", "Thực thi quyền bình đẳng XHCN.", "Xây dựng xã hội hoàn toàn mới, thực thi quyền dân chủ XHCN.", "Cải tạo xã hội cũ và tổ chức xây dựng xã hội mới, theo lý tưởng và mục tiêu của CNXH."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #23 · DOCX Q42", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 6, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Chức năng “trấn áp” của nhà nước XHCN là để:", "opts": ["Duy trì địa vị của giai cấp nắm quyền chiếm hữu tư liệu sản xuất chủ yếu của xã hội.", "Thể hiện quyền lực của giai cấp vô sản đối với giai cấp tư sản.", "Trấn áp giai cấp tư sản, trấn áp những phần tử chống đối giai cấp vô sản.", "Trấn áp giai cấp bóc lột đã bị lật đổ và phần tử chống đối để bảo vệ thành quả cách mạng."], "answer": 3, "status": "verified_both", "tags": ["form"], "source": "Excel #227 · DOCX Q163", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 7, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Ở phương Tây, dân tộc xuất hiện khi:", "opts": ["Phương thức sản xuất tư bản chủ nghĩa được xác lập thay thế phương thức sản xuất phong kiến.", "Phương thức sản xuất phong kiến được xác lập thay thế phương thức sản xuất chiếm hữu nô lệ.", "Phương thức sản xuất xã chủ nghĩa được xác lập thay thế phương thức sản xuất tư bản chủ nghĩa.", "Phương thức sản xuất hàng hoá được xác lập thay thế phương thức sản xuất tự cung, tự cấp."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #204 · DOCX Q1", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 8, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Trong thời kỳ quá độ lên CNXH ở Việt Nam, nhiệm vụ trung tâm mà giai cấp công nhân phải lãnh đạo thực hiện là:", "opts": ["Thực hiện dân chủ trong lĩnh vực chính trị.", "Thực hiện mục tiêu dân giàu, nước mạnh.", "Phát triển văn hoá, xây dựng con người XHCN.", "Phát triển kinh tế, tiến hành công nghiệp hoá, hiện đại hoá."], "answer": 3, "status": "verified_both", "tags": ["form"], "source": "Excel #73 · DOCX Q126", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 9, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Sự hình thành và phát triển của Chủ nghĩa xã hội khoa học trải qua những thời kỳ nào sau đây?", "opts": ["C. Mác và Ph. Ăngghen phát triển chủ nghĩa xã hội khoa hoc; Lênin vận dụng và phát triển trong điều kiện mới; Sự vận dụng và phát triển sáng tạo sau Lênin đến nay.", "Trước công xã Pari; Sau công xã Pari; Trước cách mạng tháng Mười Nga; Sau cách mạng tháng Mười Nga.", "Trước công xã Pari; Sau công xã Pari; Trước cách mạng tháng Mười Nga; Sau cách mạng tháng Mười Nga; Sự vận dụng và phát triển sáng tạo sau Lênin đến nay.", "Từ 1848 đến Công xã Pari (1871); Sau Công xã Pari đến 1895; Trước cách mạng tháng Mười Nga; Sau cách mạng tháng Mười Nga."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #177 · DOCX Q195", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 10, "chapter": "Ch.7 · Gia đình", "q": "Ở nước ta, thực hiện có hiệu quả chính sách dân số là nhằm mục đích nào?", "opts": ["Đảm bảo trạt tự, an toàn xã hội.", "Thực hiện xóa đói, giảm nghèo.", "Ổn định mọi mặt đời sống xã hội, phát triển kinh tế.", "Thúc đẩy sản xuất phát triển."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #206 · DOCX Q208", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 11, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Điều kiện khách quan của sứ mệnh giai cấp công nhân do:", "opts": ["Địa vị kinh tế và địa vị xã hội của giai cấp công nhân qui định.", "Địa vị chính trị và địa vị xã hội của giai cấp công nhân qui định.", "Địa vị kinh tế, chính trị – xã hội của giai cấp công nhân qui định.", "Địa vị lịch sử khách quan và mâu thuẫn khách quan trong phương thức sản xuất tư bản qui định."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #264 · DOCX Q188", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 12, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Quyền nào của công dân thể hiện dân chủ trong lĩnh vực xã hội?", "opts": ["Quyền được hưởng bảo hiểm xã hội.", "Quyền được thông tin.", "Quyền tham gia quản lí nhà nước.", "Quyền khiếu nại."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #43 · DOCX Q64", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 13, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Nhân tố chủ quan quan trọng nhất để giai cấp công nhân thực hiện thắng lợi sứ mệnh lịch sử của mình là:", "opts": ["Đảng Cộng sản.", "Sự phát triển về số lượng và chất lượng của công nhân.", "Liên minh giai cấp công nhân với giai cấp nông dân và các tầng lớp khác trong xã hội.", "Quốc tế Cộng sản."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #159 · DOCX Q155", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 14, "chapter": "Ch.5 · Cơ cấu XH – Giai cấp", "q": "Để giải quyết việc làm, Nhà nước khuyến khích các doanh nghiệp:", "opts": ["Tạo ra nhiều sản phẩm.", "Tạo ra nhiều việc làm mới.", "Tăng thu nhập cho người lao động.", "Bảo vệ người lao động."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #160 · DOCX Q124", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 15, "chapter": "Ch.5 · Cơ cấu XH – Giai cấp", "q": "Giải quyết việc làm cho người lao động hiện nay ở nước ta nhằm:", "opts": ["Phát huy được tiền năng lao động.", "Sử dụng có hiệu quả nguồn lao động chất lượng cao.", "Nâng cao năng lực cạnh tranh của nền kinh tế.", "Huy động được nguồn vốn trong nhân dân."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #168 · DOCX Q78", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 16, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Điểm tương đồng giữa giai cấp công nhân hiện nay và giai cấp công nhân truyền thống ở thế kỷ XIX, chọn đáp án đúng nhất:", "opts": ["Đều là LLSX hiện đại, chủ thể của sử dụng máy móc trong sản xuất.", "Đều là LLSX hàng đầu của xã hội đại diện cho máy móc, phương thức sản xuất tiên tiến.", "Đều là LLSX hàng đầu, bị giai cấp tư sản bóc lột, luôn là lực lượng đi đầu trong đấu tranh vì hoà bình, hợp tác và phát triển, dân chủ, tiến bộ XHCN.", "Đều là đại diện đi đầu cho các phong trào đấu tranh vì hoà bình, hợp tác và phát triển, vì dân sinh, dân chủ, tiến bộ xã hội và chủ nghĩa xã hội."], "answer": 2, "status": "verified_both", "tags": ["form"], "source": "Excel #75 · DOCX Q249", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 17, "chapter": "Ch.1 · Nhập môn CNXHKH", "q": "Chủ nghĩa xã hội khoa học ra đời khi nào?", "opts": ["Đầu Thế kỉ XIX.", "Những năm 40 của Thế kỉ XIX.", "Đầu Thế kỉ XX.", "Những năm 40 của Thế kỉ XX."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #270 · DOCX Q25", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 18, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Sứ mệnh lịch sử của giai cấp công nhân thế giới hiện nay về nội dung kinh tế – xã hội là:", "opts": ["Giải quyết mâu thuẫn lợi ích cơ bản giữa nhân dân lao động với nhà nước tư bản.", "Giải quyết mâu thuẫn lợi ích cơ bản giữa nhân dân lao động với các tập đoàn kinh tế tư bản.", "Giải quyết mâu thuẫn lợi ích cơ bản giữa giai cấp vô sản với nhà nước tư bản, thiết lập nhà nước XHCN, thực hiện tiến bộ và công bằng, dân chủ xã hội.", "Giải quyết mâu thuẫn lợi ích cơ bản giữa giai cấp công nhân với giai cấp tư sản, phấn đấu cho việc xác lập một trật tự xã hội mới công bằng và bình đẳng."], "answer": 3, "status": "verified_both", "tags": ["form"], "source": "Excel #296 · DOCX Q116", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 19, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Chọn đáp án đúng nhất. Đặc điểm dân tộc Việt Nam hiện nay:", "opts": ["Có sự chênh lệch về số dân giữa các tộc người.", "Dân tộc kinh được coi là tộc người chính.", "Các dân tộc có nền kinh tế phát triển đều nhau.", "Văn hoá các dân tộc được quy tụ lại với nhau."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #144 · DOCX Q98", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 20, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Sứ mệnh lịch sử của giai cấp công nhân Việt Nam hiện nay là:", "opts": ["Giải quyết mâu thuẫn lợi ích cơ bản giữa giai cấp vô sản với nhà nước phong kiến, thiết lập nhà nước XHCN, thực hiện tiến bộ và công bằng, dân chủ xã hội.", "Giải quyết mâu thuẫn lợi ích cơ bản giữa giai cấp công nhân với giai cấp tư sản, phấn đấu cho việc xác lập một trật tự xã hội mới công bằng và bình đẳng.", "Lực lượng đi đầu trong sự nghiệp công nghiệp hoá, hiện đại hoá đất nước vì mục tiêu dân giàu nước, nước mạnh, dân chủ, công bằng, văn minh.", "Thực hiện cuộc cách mạng của đại đa số mưu lợi ích cho tuyệt đại đa số, nhờ việc hướng tới xây dựng một xã hội mới dựa trên công hữu những tư liệu sản xuất chủ yếu của xã hội."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #178 · DOCX Q230", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 21, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Để thực hiện sứ mệnh lịch sử của giai cấp công nhân Việt Nam trong bối cảnh hiện nay phải đặc biệt coi trọng vấn đề nào?", "opts": ["Xây dựng, phát triển giai cấp công nhân lớn mạnh, hiện đại.", "Xây dựng, phát triển giai cấp công nhân lớn mạnh về số lượng và chất lượng.", "Bồi dưỡng tri thức, nắm vững khoa học – công nghệ của cách mạng công nghiệp lần thứ 4.", "Công tác xây dựng, chỉnh đốn Đảng, làm cho Đảng trong sạch, vững mạnh."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #283 · DOCX Q83", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 22, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Nội dung: “Coi trọng giữ vững bản chất giai cấp công nhân và các nguyên tắc sinh hoạt của Đảng” nằm trong Đại hội nào?", "opts": ["Đại hội đại biểu toàn quốc lần thứ XII (2016).", "Đại hội đại biểu toàn quốc lần thứ XI (2011).", "Đại hội đại biểu toàn quốc lần thứ X (2006).", "Đại hội đại biểu toàn quốc lần thứ VIII (1996)."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #164 · DOCX Q17", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 23, "chapter": "Ch.1 · Nhập môn CNXHKH", "q": "Chọn đáp án KHÔNG đúng. Chủ nghĩa xã hội là:", "opts": ["Phong trào thực tiễn, phong trào đấu tranh của nhân dân lao động chống lại áp bức, bất công, chống lại giai cấp thống trị.", "Trào lưu tư tưởng, lý luận phản ánh lý tưởng giải phóng nhân dân lao động ra khỏi ách áp bức, bóc lột, bất công.", "Một khoa học về sứ mệnh lịch sử của giai cấp công nhân; một chế độ xã hội tốt đẹp.", "Một lý tưởng mới về xã hội đại đồng, xã hội công bằng và tự trị."], "answer": 3, "status": "verified_both", "tags": ["form"], "source": "Excel #16 · DOCX Q153", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 24, "chapter": "Ch.5 · Cơ cấu XH – Giai cấp", "q": "Đội ngũ trí thức có vai trò như thế nào trong tiến trình đẩy mạnh công nghiệp hoá, hiện đại hoá và hội nhập quốc tế của Việt Nam hiện nay?", "opts": ["Đặc biệt quan trọng.", "Rất đặc biệt.", "Quan trọng.", "Quyết định."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #154 · DOCX Q89", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 25, "chapter": "Ch.1 · Nhập môn CNXHKH", "q": "Chủ nghĩa xã hội theo thuật ngữ tiếng Anh được viết là:", "opts": ["Socialism.", "Political Economic.", "Philosophy.", "Social democracy."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #4 · DOCX Q199", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 26, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Chọn đáp án KHÔNG đúng. Dân tộc là cộng đồng chính trị – xã hội có đặc trưng cơ bản:", "opts": ["Có chung phương thức sinh hoạt kinh tế.", "Có lãnh thổ chung ổn định không bị chia cắt.", "Có sự quản lý của một nhà nước, nhà nước dân tộc độc lập.", "Có chung một ngôn ngữ giao tiếp."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #35 · DOCX Q129", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 27, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Học thuyết về hình thái kinh tế – xã hội của C.Mác và Ph.Ăngghen chỉ ra lịch sử loài người trải qua mấy hình thái kinh tế – xã hội?", "opts": ["6 – Cộng sản nguyên thuỷ; Chiếm hữu nô lệ; Phong kiến chủ nghĩa; Chủ nghĩa tư bản; Chủ nghĩa xã hội; Cộng sản chủ nghĩa.", "5 – Cộng sản nguyên thuỷ; Chiếm hữu nô lệ; Phong kiến chủ nghĩa; Chủ nghĩa tư bản; Cộng sản chủ nghĩa.", "5 – Cộng sản nguyên thuỷ; Chiếm hữu nô lệ; Phong kiến chủ nghĩa; Chủ nghĩa tư bản; Xã hội chủ nghĩa.", "5 – Cộng sản nguyên thuỷ; Chiếm hữu nô lệ; Chủ nghĩa tư bản; Thời kỳ quá độ CNXH; Cộng sản chủ nghĩa."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #104 · DOCX Q100", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 28, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Quyền lao động thể hiện dân chủ trong lĩnh vực nào?", "opts": ["Xã hội.", "Chính trị.", "Văn hóa.", "Kinh tế."], "answer": 0, "status": "form_verified", "tags": ["form", "form_fix"], "source": "Excel #235 · DOCX Q121", "excel_ans": 0, "docx_ans": 0, "note": "Khớp cả 2 file đáp án lẫn kết quả chấm Google Form thật (Câu 5 Form): hệ thống chấm đúng “Xã hội.” (theo phân loại GDCD 12 về quyền an sinh, việc làm)."}, {"id": 29, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Tính tất yếu thay thế hình thái kinh tế – xã hội từ tư bản sang cộng sản chủ nghĩa xuất phát từ tiền đề quan trọng nhất là:", "opts": ["Sự phát triển của quan hệ sản xuất từ quan hệ sản xuất tư bản chủ nghĩa sang quan hệ sản xuất cộng sản chủ nghĩa.", "Sự phát triển của kiến trúc thượng tầng từ kiến trúc thượng tầng tư bản chủ nghĩa sang kiến trúc thượng tầng cộng sản chủ nghĩa.", "Sự phát triển của quan hệ sản xuất cộng sản chủ nghĩa phù hợp với sự phát triển của lực lượng sản xuất cộng sản chủ nghĩa.", "Sự phát triển của lực lượng sản xuất và sự trưởng thành của giai cấp công nhân."], "answer": 3, "status": "verified_both", "tags": ["form", "form_fix"], "source": "Excel #129 · DOCX Q73", "excel_ans": 3, "docx_ans": 3, "note": "Đã kiểm chứng trên đề Form 30 câu (Câu 6): tránh tích nhầm dòng đầu về quan hệ sản xuất. Giáo trình ghi rõ 2 tiền đề vật chất là sự phát triển của LLSX và sự trưởng thành của GCCN."}, {"id": 30, "chapter": "Ch.1 · Nhập môn CNXHKH", "q": "“Học thuyết của Mác là học thuyết vạn năng vì nó là một học thuyết chính xác”, đánh giá này của ai?", "opts": ["Ph. Ăngghen.", "Hồ Chí Minh.", "D. Ricacdo.", "V.I. Lênin."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #246 · DOCX Q172", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 31, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Có mấy loại hình quá độ lên cộng sản chủ nghĩa theo quan điểm của C.Mác và Ph.Ăngghen?", "opts": ["1 (Từ hình thái kinh tế – xã hội chủ nghĩa tư bản lên hình thái kinh tế – xã hội cộng sản chủ nghĩa).", "2 (Từ hình thái kinh tế – xã hội thấp hơn, bỏ qua chủ nghĩa tư bản lên cộng sản chủ nghĩa và từ hình thái kinh tế – xã hội tư bản chủ nghĩa phát triển lên chủ nghĩa cộng sản).", "1 (Từ hình thái kinh tế – xã hội phong kiến lên hình thái kinh tế – xã hội cộng sản chủ nghĩa).", "2 (Từ Từ hình thái kinh tế – xã hội phong kiến lên hình thái kinh tế – xã hội cộng sản chủ nghĩa và từ hình thái kinh tế – xã hội chủ nghĩa tư bản lên hình thái kinh tế – xã hội cộng sản chủ nghĩa)."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #237 · DOCX Q167", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 32, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Điều kiện ra đời của chủ nghĩa xã hội theo quan điểm của các nhà sáng lập chủ nghĩa xã hội khoa học:", "opts": ["Sự phát triển của lực lượng sản xuất, sự trưởng thành của giai cấp công nhân và cách mạng vô sản dưới sự lãnh đạo của giai cấp công nhân – Đảng Cộng sản.", "Sự phát triển của quan hệ sản xuất, sự trưởng thành của giai cấp công nhân và cách mạng vô sản dưới sự lãnh đạo của giai cấp công nhân – Đảng Cộng sản.", "Sự phát triển của lực lượng sản xuất, sự trưởng thành của giai cấp công nhân và cách mạng tư sản dưới sự lãnh đạo của giai cấp tư sản.", "Sự phát triển của lực lượng sản xuất trong lòng xã hội tư bản và sự trưởng thành thực sự của giai cấp công nhân."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #48 · DOCX Q93", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 33, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Những nội dung khái quát về một Nhà nước pháp quyền XHCN Việt Nam được thể hiện trong:", "opts": ["Cương lĩnh chính trị đầu tiên của Đảng.", "Chính cương vắn tắt và sách lược vắn tắt.", "Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên chủ nghĩa xã hội.", "Cương lĩnh xây dựng đất nước trong thời kỳ kháng chiến, kiến quốc."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #188 · DOCX Q191", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 34, "chapter": "Ch.1 · Nhập môn CNXHKH", "q": "Theo quan điểm của các nhà sáng lập chủ nghĩa xã hội khoa học, cách mạng vô sản trên thực tế được thực hiện theo con đường nào?", "opts": ["Đấu tranh chính trị.", "Đấu tranh chính trị và đấu tranh vũ trang.", "Bạo lực vũ trang.", "Nhân đạo, hoà bình."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #37.94 · DOCX Q245", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 35, "chapter": "Ch.1 · Nhập môn CNXHKH", "q": "Theo quan điểm của các nhà sáng lập chủ nghĩa xã hội khoa học, cách mạng vô sản trên lý thuyết có thể được thực hiện theo con đường nào?", "opts": ["Đấu tranh chính trị.", "Đấu tranh chính trị và đấu tranh vũ trang.", "Bạo lực vũ trang.", "Nhân đạo, hoà bình."], "answer": 3, "status": "verified_both", "tags": ["form"], "source": "Excel #94.37 · DOCX Q216", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 36, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Chủ nghĩa xã hội mà nước ta đang xây dựng có mấy đặc trưng cơ bản?", "opts": ["Tám đặc trưng.", "Bốn đặc trưng.", "Sáu đặc trưng.", "Mười đặc trưng."], "answer": 0, "status": "verified_both", "tags": ["form"], "source": "Excel #149 · DOCX Q113", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 37, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Theo quan điểm của các nhà sáng lập chủ nghĩa xã hội khoa học, đặc trưng cơ bản của giai đoạn đầu của xã hội cộng sản gồm mấy đặc trưng?", "opts": ["4 đặc trưng.", "5 đặc trưng.", "6 đặc trưng.", "7 đặc trưng."], "answer": 2, "status": "only_excel", "tags": ["disputed"], "source": "Excel #282 · DOCX Q133", "excel_ans": 2, "docx_ans": null, "note": "DOCX Q133 bị sót không tô đậm đáp án. Excel (tô xanh) và Giáo trình đều xác nhận giai đoạn đầu xã hội cộng sản có 6 đặc trưng cơ bản (Một là → Sáu là)."}, {"id": 38, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Theo quan điểm của các nhà sáng lập chủ nghĩa xã hội khoa học, chủ nghĩa xã hội phải là xã hội:", "opts": ["Giải phóng giai cấp, giải phóng dân tộc, giải phóng xã hội, giải phóng con người, tạo điều kiện để con người phát triển toàn diện.", "Giải phóng giai cấp nông dân, giải phóng xã hội, giải phóng con người, tạo điều kiện để con người phát triển toàn diện cá nhân.", "Giải phóng giai cấp công nhân, giải phóng dân tộc, giải phóng con người, tạo điều kiện để con người phát triển toàn diện giá trị bản thân.", "Giải phóng giai cấp vô sản, giải phóng con người khỏi áp bức, bóc lột, bất công, tạo điều kiện để con người phát triển toàn diện giá trị tập thể."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #201 · DOCX Q217", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 39, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Trong tác phẩm “Tuyên ngôn Đảng Cộng sản”, sự khác biệt về chất giữa hình thái KTXH cộng sản chủ nghĩa với các hình thái KTXH ra đời trước là:", "opts": ["Kinh tế có nền tảng khoa học, kỹ thuật phát triển cao, năng suất lao động cao, nhận thức chính trị xã hội của người dân cao.", "Con người làm chủ tồn tại xã hội của chính mình, thì do đó làm chủ tự nhiên, làm chủ cả bản thân mình trở thành người tự do.", "Con người làm chủ tư liệu sản xuất, chinh phục tự nhiên, chinh phục vũ trụ, chinh phục bản thân mình để trở thành người tự do.", "Quan hệ sản xuất phát triển, con người làm chủ tư liệu sản xuất, chinh phục tự nhiên, chinh phục vũ trụ, chinh phục bản thân mình để trở thành người tự do."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #186 · DOCX Q33", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 40, "chapter": "Ch.1 · Nhập môn CNXHKH", "q": "Theo quan điểm của các nhà sáng lập chủ nghĩa xã hội khoa học, đặc trưng thể hiện thuộc tính bản chất của chủ nghĩa xã hội là:", "opts": ["Xã hội do giai cấp công nhân làm chủ.", "Xã hội do giai cấp vô sản làm chủ.", "Xã hội do lao động xã hội làm chủ.", "Xã hội do nhân dân lao động làm chủ."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #65 · DOCX Q38", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 41, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "C.Mác và Ph.Ăngghen đã chỉ rõ: “bước thứ nhất trong cách mạng công nhân là […]”. Chọn đáp án đúng nhất điền vào chổ trống.", "opts": ["Giai cấp vô sản biến thành giai cấp thống trị là giành lấy dân chủ.", "Giai cấp tư sản biến thành giai cấp bị thống trị là giành lấy dân chủ.", "Giai cấp tư sản biến thành giai cấp bị lật đổ là giành lấy dân chủ.", "Giai cấp công nhân thay thế giai cấp tư sản giành lấy chính quyền là giành lấy dân chủ."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #176 · DOCX Q214", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 42, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Nền dân chủ xã hội chủ nghĩa gắn liền với:", "opts": ["Đạo đức.", "Phong tục.", "Truyền thống.", "Pháp luật."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #64 · DOCX Q183", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 43, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Đặc trưng về lĩnh vực kinh tế của chủ nghĩa xã hội là:", "opts": ["Nền kinh tế phát triển cao, công nghiệp hoá, hiện đại hoá nhanh chóng.", "Đẩy mạnh công nghiệp hoá, hiện đại hoá đất nước, thúc đẩy nhanh chóng chế độ sở hữu công cộng về tư liệu sản xuất chủ yếu.", "Nền kinh tế phát triển cao dựa trên lực lượng sản xuất hiện đại và chế độ công hữu về tư liệu sản xuất chủ yếu.", "Nền kinh tế phát triển cao dựa trên sự phát triển của khoa học công nghệ hiện đại và chế độ công hữu về tư liệu sản xuất chủ yếu."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #192 · DOCX Q22", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 44, "chapter": "Ch.7 · Gia đình", "q": "Hiện nay ở Việt Nam, để đảm bảo lợi ích của gia đình và sự phát triển bền vững của xã hội, thông điệp trong kế hoạch hoá gia đình là:", "opts": ["Nên có từ 1 đến 2 con.", "Nên sinh đủ 2 con.", "Nên sinh 1 con.", "Nên sinh 1 trai, 1 gái."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #122 · DOCX Q223", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 45, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Theo quan điểm của V.I.Lênin, công thức ra đời chủ nghĩa xã hội dưới chế độ xô viết. Chọn đáp án đúng nhất.", "opts": ["Chính quyền xô viết + Trật tự ở đường sắt Phổ + Kỹ thuật và cách tổ chức các tơ rớt Mỹ + Ngành giáo dục quốc dân Mỹ etc. etc. + + = ∑(tổng số) = chủ nghĩa xã hội.", "Chính quyền cộng sản + Trật tự ở đường sắt Phổ + Kỹ thuật và cách tổ chức các tơ rớt Mỹ + Ngành giáo dục quốc dân Mỹ etc. etc. + + = ∑(tổng số) = chủ nghĩa xã hội.", "Chính quyền xô viết + Trật tự xã hội + Kỹ thuật và cách tổ chức các tơ rớt Mỹ + Ngành giáo dục quốc dân Mỹ etc. etc. + + = ∑(tổng số) = chủ nghĩa xã hội.", "Chính quyền xô viết + Tự do, bình đẳng, bác ái của Pháp + Kỹ thuật và cách tổ chức các tơ rớt Mỹ + Ngành giáo dục quốc dân Mỹ etc. etc. + + = ∑(tổng số) = chủ nghĩa xã hội."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #133 · DOCX Q142", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 46, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Theo quan điểm của các nhà sáng lập chủ nghĩa xã hội khoa học, chủ nghĩa xã hội có nhà nước kiểu mới mang bản chất của:", "opts": ["Giai cấp vô sản, đại biểu cho lợi ích của giai cấp công nhân, nông dân, lao động trí thức.", "Giai cấp công nhân, đại biểu cho lợi ích, quyền lực và ý chí của nhân dân lao động.", "Giai cấp nắm trong tay quyền lực về chính trị và đại biểu quyền lợi cho giai cấp thống trị ấy.", "Nhân dân và các tầng lớp người lao động trong xã hội."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #137 · DOCX Q122", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 47, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Theo quan điểm của các nhà sáng lập chủ nghĩa xã hội khoa học, trong chủ nghĩa xã hội phải thiết lập nhà nước:", "opts": ["Chuyên chính cộng sản.", "Chuyên chính dân tộc.", "Chuyên chính vô sản.", "Của dân, do dân, vì dân."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #49 · DOCX Q146", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 48, "chapter": "Ch.1 · Nhập môn CNXHKH", "q": "Theo quan điểm của các nhà sáng lập chủ nghĩa xã hội khoa học, trong chủ nghĩa xã hội, văn hoá là:", "opts": ["Tiền đề tinh thần của xã hội, rèn luyện bản lĩnh người cách mạng, biến con người thành có ích cho xã hội.", "Tiền đề quan trọng cho sự phát triển kinh tế, xã hội, hun đúc và rèn luyện con người thành con người xã hội chủ nghĩa.", "Tiền đề quan trọng cho sự phát triển kinh tế, xã hội, văn hoá phải soi đường cho quốc dân đi.", "Nền tảng tinh thần, mục tiêu, động lực phát triển xã hội, trọng tâm là phát triển kinh tế."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #18 · DOCX Q186", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 49, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Theo quan điểm của chủ nghĩa Mác – Lênin, từ CNTB lên CNXH tất yểu phải trải qua thời kỳ nào?", "opts": ["Quá độ chính trị.", "Quá độ kinh tế.", "Quá độ tích luỹ tư bản.", "Quá độ."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #261 · DOCX Q105", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 50, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Ở Việt Nam, quá độ lên CNXH bỏ qua chế độ TBCN, tức là bỏ qua việc xác lập vị trí thống trị của quan hệ sản xuất và kiến trúc thượng tầng TBCN. Nghĩa là:", "opts": ["Thời kỳ quá độ không còn quan hệ bóc lột và bị bóc lột.", "Thời kỳ quá độ vẫn còn quan hệ bóc lột và bị bóc lột, song quan hệ bóc lột tư bản chủ nghĩa không giữ vai trò thống trị.", "Thời kỳ quá độ vẫn còn quan hệ bóc lột và bị bóc lột, song quan hệ bóc lột xã hội chủ nghĩa không giữ vai trò thống trị.", "Thời kỳ quá độ vẫn còn quan hệ bóc lột và bị bóc lột, song quan hệ bóc lột tư bản chủ nghĩa dần dần bị xoá bỏ."], "answer": 1, "status": "verified_both", "tags": ["form"], "source": "Excel #54 · DOCX Q181", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 51, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Quá độ lên CNXH bỏ qua chế độ TBCN ở Việt Nam là tạo ra sự biến đổi về […] của xã hội trên tất cả các lĩnh vực. Chọn đáp án đúng nhất điền vào chổ trống.", "opts": ["Lượng.", "Đời sống.", "Chất.", "Tinh thần."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #2 · DOCX Q68", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 52, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Đặc trưng, phương hướng, nhiệm vụ xây dựng CNXH ở Việt Nam hiện nay trong Đại hội XI, XII của Đảng, gồm có:", "opts": ["5 đặc trưng, 5 phương hướng, 7 nhiệm vụ.", "6 đặc trưng, 6 phương hướng, 8 nhiệm vụ.", "7 đặc trưng, 7 phương hướng, 10 nhiệm vụ.", "8 đặc trưng, 8 phương hướng, 12 nhiệm vụ."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #116 · DOCX Q35", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 53, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Thuật ngữ “dân chủ” ra đời vào khoảng thời gian nào?", "opts": ["Thế kỷ thứ VII – VI trước công nguyên.", "Thế kỷ thứ VII – VI sau công nguyên.", "Thế kỷ thứ V – IV trước công nguyên.", "Thế kỷ thứ V – IV sau công nguyên."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #57 · DOCX Q244", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 54, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Các nhà tư tưởng Hy Lạp cổ đại đã dùng cụm từ nào sau đây để nói đến dân chủ?", "opts": ["democracy.", "demokratos.", "democracia.", "démocratie."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #197 · DOCX Q50", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 55, "chapter": "Ch.7 · Gia đình", "q": "Chọn đáp án đúng nhất. Hôn nhân tiến bộ là:", "opts": ["Xuất phát từ tính tự nguyện của hai bên gia đình.", "Xuất phát từ hợp đồng được ký trước pháp luật.", "Xuất phát từ tính tự nguyện của một bên Nam hay Nữ.", "Xuất phát từ tình yêu lứa đôi."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #81 · DOCX Q180", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 56, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Trên phương diện chế độ chính trị, xã hội thì dân chủ là:", "opts": ["Một hình thức hay hình thái nhà nước.", "Một nguyên tắc quản lý xã hội.", "Quyền lực thuộc về nhân dân.", "Một phạm trù vĩnh viễn."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #41 · DOCX Q34", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 57, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Thực tiễn nào đánh dấu nền dân chủ XHCN chính thức được xác lập?", "opts": ["Công nghiệp hơi nước ở Anh năm 1791.", "Đấu tranh giai cấp ở Pháp và Công xã Pari năm 1871.", "Cách mạng Tháng 10/1917 ở Nga.", "Đấu tranh giành chính quyền ở Mỹ năm 1776."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #123 · DOCX Q60", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 58, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Quá trình phát triển của dân chủ XHCN từ thấp tới cao, có sự kế thừa chọn lọc trước hết giá trị của nền dân chủ nào?", "opts": ["Dân chủ nguyên thuỷ.", "Dân chủ chủ nô.", "Dân chủ xã hội chủ nghĩa.", "Dân chủ tư sản."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #156 · DOCX Q192", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 59, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Nền sản xuất đại công nghiệp đã rèn luyện cho giai cấp công nhân những phẩm chất đặc biệt để đảm nhận vai trò lãnh đạo cách mạng:", "opts": ["Cần cù, chăm chỉ, sáng tạo.", "Chịu thương, chịu khó, đoàn kết.", "Chuyên môn, kỹ thuật cao, tinh thần hợp tác quốc tế, tâm lý giải phóng giai cấp vô sản thế giới.", "Tính tổ chức, kỷ luật lao động, tinh thần hợp tác và tâm lý lao động công nghiệp."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #221 · DOCX Q123", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 60, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Chủ nghĩa Mác – Lênin lưu ý: Càng hoàn thiện bao nhiêu, nền dân chủ XHCN lại càng tự tiêu vong bấy nhiêu. Điều này được hiểu là:", "opts": ["Tính chính trị của dân chủ sẽ mất đi, dân chủ trở thành một thói quen, một tập quán trong sinh hoạt xã hội.", "Tính dân chủ sẽ mất đi cùng với chế độ nhà nước cũng tiêu vong, không còn nữa.", "Tính dân chủ sẽ mất đi, thay vào đó là thực hiện dân chủ cộng sản chủ nghĩa.", "Tính quân chủ sẽ mất đi cùng với chế độ nhà nước cũng tiêu vong, không còn nữa."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #279 · DOCX Q156", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 61, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Bản chất kinh tế của nền dân chủ XHCN khác với nền dân chủ tư sản là:", "opts": ["Chế độ công hữu tư liệu sản xuất và thực hiện chế độ phân phối theo kết quả lao động.", "Chế độ công hữu tư liệu sản xuất chủ yếu và thực hiện chế độ phân phối lợi ích theo kết quả lao động là chủ yếu.", "Chế độ sở hữu chung tư liệu sản xuất xã hội và thực hiện chế độ phân phối lợi ích theo kết quả lao động là chủ yếu.", "Chế độ công hữu tư liệu sản xuất chủ yếu và thực hiện chế độ phân phối lợi ích theo nhu cầu người lao động."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #25 · DOCX Q176", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 62, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Nhà nước XHCN ra đời là kết quả của:", "opts": ["Cách mạng do giai cấp vô sản lãnh đạo, đập tan nhà nước tư sản.", "Cách mạng do giai cấp vô sản lãnh đạo, đập tan nhà nước tư sản, xây dựng nhà nước của giai cấp vô sản.", "Cách mạng do giai cấp vô sản và nhân dân lao động tiến hành dưới sự lãnh đạo của Đảng Cộng sản.", "Cách mạng do giai cấp công nhân, nông dân tiến hành dưới sự lãnh đạo của Đảng Cộng sản."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #262 · DOCX Q139", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 63, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Chọn đáp án KHÔNG đúng với sứ mệnh của nhà nước XHCN:", "opts": ["Xây dựng thành công chủ nghĩa xã hội.", "Đưa nhân dân lao động lên làm địa vị làm chủ trên tất cả các mặt của đời sống.", "Chăm lo cho lợi ích của đại đa số nhân dân lao động.", "Giải quyết mâu thuẫn trong xã hội; thực hiện xoá đói, giảm nghèo; thực hiện tiến bộ và công bằng xã hội."], "answer": 3, "status": "resolved_textbook", "tags": ["disputed"], "source": "Excel #63 · DOCX Q202", "excel_ans": 3, "docx_ans": 0, "note": "Lệch giữa 2 file: Excel (xanh) chọn [D] “Giải quyết mâu thuẫn...”; DOCX (đậm) đánh nhầm [A] “Xây dựng thành công CNXH.”. Theo Giáo trình, xây dựng thành công CNXH và đưa nhân dân lao động lên địa vị làm chủ chính LÀ sứ mệnh của nhà nước XHCN → đáp án KHÔNG đúng là [D]."}, {"id": 64, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Khẳng định nào sau đây không đúng về nội dung của dân chủ trong lĩnh vực chính trị?", "opts": ["Công dân có quyền bầu cử, ứng cử vào các cơ quan quyền lực nhà nước.", "Công dân có quyền tham gia quản lí nhà nước và xã hội.", "Công dân có quyền quyết định mọi vấn đề chung của Nhà nước.", "Công dân có quyền biểu quyết khi Nhà nước tổ chức trưng cầu ý dân."], "answer": 2, "status": "verified_both", "tags": ["form"], "source": "Excel #294 · DOCX Q61", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 65, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Về chính trị, nhà nước XHCN mang bản chất của:", "opts": ["Giai cấp công nhân – giai cấp có lợi ích phù hợp với lợi ích chung của quần chúng nhân dân lao động.", "Giai cấp thống trị, nhằm bảo vệ và duy trì địa vị của mình.", "Giai cấp vô sản, nhằm giải phóng giai cấp của mình và giải phóng tất cả các tầng lớp nhân dân lao động khác trong xã hội.", "Giai cấp công nhân, nông dân và lao động trí óc."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #59 · DOCX Q204", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 66, "chapter": "Ch.7 · Gia đình", "q": "Cơ sở, nền tảng pháp lý cho sự tồn tại và hình thành nên các mối quan hệ khác trong gia đình là gì?", "opts": ["Quan hệ huyết thống.", "Quan hệ kinh tế.", "Quan hệ nuôi dưỡng.", "Quan hệ hôn nhân."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #108 · DOCX Q137", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 67, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Chọn đáp án KHÔNG đúng. Về văn hoá, xã hội, nhà nước XHCN được xây dựng trên nền tảng:", "opts": ["Lý luận của chủ nghĩa Mác – Lênin.", "Giá trị văn hoá Phương Tây.", "Giá trị văn hoá tiên tiến, tiến bộ của nhân loại.", "Bản sắc văn hoá tiên tiến, đậm đà riêng biệt của dân tộc."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #114 · DOCX Q174", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 68, "chapter": "Ch.2 · Giai cấp công nhân", "q": "“Ở các nước XHCN, giai cấp công nhân thông qua quá trình công nghiệp hoá và thực hiện […] để tăng năng suất lao động xã hội”. Chọn cụm từ đúng vào chỗ trống.", "opts": ["Một kiểu tổ chức kinh tế mới.", "Một kiểu tổ chức sản xuất mới.", "Một kiểu tổ chức xã hội mới về lao động.", "Một kiểu tổ chức công nghiệp hoá mới về lao động."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #287 · DOCX Q184", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 69, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Căn cứ vào phạm vi tác động của quyền lực nhà nước, chức năng của nhà nước XHCN được chia thành:", "opts": ["Chức năng chính trị; chức năng quân sự.", "Chức năng kinh tế; chức năng văn hoá, xã hội.", "Chức năng đối nội; chức năng đối ngoại.", "Chức năng trấn áp; chức năng tổ chức và xây dựng."], "answer": 2, "status": "verified_both", "tags": ["form"], "source": "Excel #124.84 · DOCX Q190", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 70, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Theo quan điểm của chủ nghĩa Mác – Lênin, trong thời kỳ quá độ, chức năng trấn áp của nhà nước XHCN thể hiện:", "opts": ["Tồn tại như một tất yếu.", "Tồn tại nhưng không cần thiết.", "Tồn tại trong thời kì đầu của CNXH.", "Không cần tồn tại."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #257 · DOCX Q194", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 71, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Chọn đáp án đúng nhất. Theo V.I.Lênin, nội dung chủ yếu và mục đích cuối cùng của nhà nước XHCN là:", "opts": ["Giải phóng toàn bộ người lao động trong xã hội.", "Cải tạo xã hội cũ, xây dựng thành công xã hội mới.", "Dân giàu, nước mạnh, dân chủ, công bằng, văn minh.", "Giải phóng toàn bộ người lao động trong xã hội, phát triển toàn bộ cá nhân."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #191 · DOCX Q182", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 72, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Chọn đáp án đúng nhất. Mối quan hệ giữa dân chủ XHCN với nhà nước XHCN là:", "opts": ["Dân chủ XHCN là mục đích cho việc xây dựng và hoạt động của nhà nước XHCN.", "Dân chủ XHCN là động lực cho việc xây dựng và hoạt động của nhà nước XHCN.", "Dân chủ XHCN là cơ sở, nền tảng cho việc xây dựng và hoạt động của nhà nước XHCN.", "Nhà nước XHCN là cơ quan ban hành cơ chế xây dựng dân chủ XHCN."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #202 · DOCX Q58", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 73, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Khi các nguyên tắc của nền dân chủ XHCN bị vi phạm, thì việc xây dựng nhà nước XHCN có:", "opts": ["Quyền lực không thuộc về nhân dân.", "Quyền lực nhân dân biến thành quyền lực thuộc về giai cấp tư sản, phục vụ lợi ích của giai cấp tư sản.", "Quyền lực nhân dân biến thành quyền lực thuộc về giai cấp bóc lột, phục vụ lợi ích của giai cấp đó.", "Quyền lực nhân dân biến thành quyền lực của một nhóm người, phục vụ lợi ích của một nhóm người."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #216 · DOCX Q108", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 74, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Quyền tự quyết dân tộc KHÔNG bao gồm:", "opts": ["Quyền phân lập thành quốc gia độc lập của các tộc người thiểu số trong một quốc gia đa tộc người.", "Quyền các dân tộc tự quyết định lấy vận mệnh và quyền tự lựa chọn chế độ chính trị.", "Quyền tách ra thành lập một quốc gia dân tộc độc lập và quyền tự nguyện liên hiệp với dân tộc khác.", "Quyền các dân tộc có quyền tự lựa chọn chế độ chính trị và con đường phát triển cho dân tộc mình."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #267 · DOCX Q215", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 75, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "“Xây dựng chế độ làm chủ tập thể xã hội chủ nghĩa” gắn với “nắm vững chuyên chính vô sản” là quan điểm được nêu ra trong:", "opts": ["Đại hội Đảng toàn quốc lần thứ II.", "Đại hội Đảng toàn quốc lần thứ III.", "Đại hội Đảng toàn quốc lần thứ IV và lần thứ V.", "Đại hội Đảng toàn quốc lần thứ VI."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #240 · DOCX Q119", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 76, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Quan điểm “Đảng phải quán triệt tư tưởng lấy dân làm gốc, xây dựng và phát huy quyền làm chủ của nhân dân lao động” được nêu ra trong văn kiện Đại hội Đảng lần thứ mấy?", "opts": ["Đại hội Đảng toàn quốc lần thứ V.", "Đại hội Đảng toàn quốc lần thứ VI.", "Đại hội Đảng toàn quốc lần thứ VII.", "Đại hội Đảng toàn quốc lần thứ IX."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #162 · DOCX Q90", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 77, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Mục tiêu tổng quát của cách mạng Việt Nam trong Đại hội Đảng lần thứ XII:", "opts": ["Dân giàu, nước mạnh, xã hội công bằng, văn minh.", "Dân giàu, nước mạnh, xã hội công bằng, dân chủ, văn minh.", "Dân chủ, dân giàu, nước mạnh, xã hội công bằng, văn minh.", "Dân giàu, nước mạnh, dân chủ, công bằng, văn minh."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #249 · DOCX Q65", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 78, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Bản chất dân chủ XHCN ở Việt Nam. Chọn đáp án KHÔNG đúng.", "opts": ["Được thực hiện ưu tiên trong lĩnh vực chính trị.", "Vừa là mục tiêu, vừa là động lực để xây dựng chủ nghĩa xã hội.", "Gắn liền với pháp luật.", "Do nhân dân làm chủ, quyền lực thuộc về nhân dân."], "answer": 0, "status": "verified_both", "tags": ["form"], "source": "Excel #213 · DOCX Q160", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 79, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Bản chất dân chủ XHCN ở Việt Nam được thực hiện thông qua hình thức:", "opts": ["Dân chủ gián tiếp, dân chủ đại diện.", "Dân chủ gián tiếp, dân chủ trực tiếp.", "Dân chủ trực tiếp.", "Dân chủ uỷ quyền."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #26 · DOCX Q233", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 80, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Chọn đáp án đúng nhất. Nước ta đang ở giai đoạn phát triển nào?", "opts": ["Chế độ cộng sản chủ nghĩa.", "Chế độ xã hội chủ nghĩa.", "Thời kì quá độ lên chủ nghĩa xã hội bỏ qua giai đoạn phát triển tư bản chủ nghĩa.", "Thời kì quá độ lên chủ nghĩa xã hội."], "answer": 2, "status": "verified_both", "tags": ["form"], "source": "Excel #97 · DOCX Q175", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 81, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "“Quyền lực nhà nước là thống nhất, có sự phân công, phối hợp, kiểm soát giữa các cơ quan nhà nước trong thực thi các quyền lập pháp, hành pháp, tư pháp” là quan điểm của:", "opts": ["Đại hội Đảng toàn quốc lần thứ IX.", "Đại hội Đảng toàn quốc lần thứ X.", "Đại hội Đảng toàn quốc lần thứ XI.", "Đại hội Đảng toàn quốc lần thứ XII."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #98 · DOCX Q243", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 82, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Giai cấp công nhân trong quan hệ sản xuất TBCN, có:", "opts": ["Tư liệu sản xuất trong tay, làm chủ sức lao động của mình.", "Công cụ lao động trong tay, làm chủ sức lao động của mình.", "Không sở hữu tư liệu sản xuất, phải bán sức lao động cho nhà tư bản.", "Máy móc, học thuyết Mác – Lênin."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #91.78 · DOCX Q69", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 83, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Chọn đáp án KHÔNG đúng. Để tiếp tục xây dựng và hoàn thiện Nhà nước pháp quyền XHCN cần:", "opts": ["Cải cách thể chế và phương thức hoạt động của Nhà nước.", "Xây dựng Nhà nước pháp quyền XHCN dưới sự lãnh đạo của nhân dân.", "Xây dựng đội ngũ cán bộ, công chức trong sạch, có năng lực.", "Đấu tranh phòng chống tham nhũng, lãng phí, thực hành tiết kiệm."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #250 · DOCX Q29", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 84, "chapter": "Ch.5 · Cơ cấu XH – Giai cấp", "q": "Chọn đáp án đúng nhất. Cơ cấu xã hội là:", "opts": ["Hệ thống các giai cấp, tầng lớp xã hội tồn tại khách quan trong một chế độ xã hội nhất định, thông qua những mối quan hệ về sở hữu tư liệu sản xuất, tổ chức quản lý sản xuất.", "Những cộng đồng người cùng với mối quan hệ về sở hữu tư liệu sản xuất, về tổ chức quản lý quá trình sản xuất, về địa vị chính trị – xã hội … giữa con người với con người.", "Những cộng đồng người cùng toàn bộ những mối quan hệ xã hội do sự tác động lẫn nhau của các cộng đồng ấy tạo nên.", "Những cộng đồng người và tầng lớp xã hội tồn tại khách quan trong một chế độ xã hội nhất định."], "answer": 2, "status": "resolved_textbook", "tags": ["disputed"], "source": "Excel #56 · DOCX Q173", "excel_ans": 2, "docx_ans": 0, "note": "Lệch giữa 2 file: Excel (xanh) chọn [C]; DOCX (đậm) nhầm sang định nghĩa cơ cấu XH–giai cấp. Giáo trình ghi nguyên văn: “Cơ cấu xã hội là những cộng đồng người cùng toàn bộ những mối quan hệ xã hội do sự tác động lẫn nhau của cộng đồng ấy tạo nên.” → chọn [C]."}, {"id": 85, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Thực hiện sứ mệnh lịch sử của mình trên lĩnh vực văn hoá, tư tưởng cần tập trung xây dựng hệ giá trị mới bao gồm:", "opts": ["Lao động; công bằng; dân chủ; bình đẳng và tự do.", "Lao động; công chính; dân chủ; tự do và bác ái.", "Công bằng; dân chủ; văn minh; tự do và bác ái.", "Dân chủ; công bằng; văn minh; bình đẳng và tự do."], "answer": 0, "status": "verified_both", "tags": ["form"], "source": "Excel #233.26300000000001 · DOCX Q197", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 86, "chapter": "Ch.5 · Cơ cấu XH – Giai cấp", "q": "Chọn đáp án đúng nhất. Cơ cấu xã hội - giai cấp là:", "opts": ["Những cộng đồng người cùng toàn bộ những mối quan hệ xã hội do sự tác động lẫn nhau của các cộng đồng ấy tạo nên.", "Hệ thống các giai cấp, tầng lớp xã hội tồn tại khách quan trong một chế độ xã hội nhất định, thông qua những mối quan hệ về sở hữu, về tổ chức sản xuất… giữa các giai cấp và tầng lớp đó.", "Hệ thống các giai cấp, tầng lớp xã hội tồn tại chủ quan trong một chế độ xã hội nhất định, thông qua những mối quan hệ về sở hữu, về tổ chức sản xuất… giữa các giai cấp và tầng lớp đó.", "Những cộng đồng người cùng với mối quan hệ về sở hữu tư liệu sản xuất, về tổ chức quản lý quá trình sản xuất, về địa vị chính trị – xã hội … giữa con người với con người."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #42 · DOCX Q173", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 87, "chapter": "Ch.5 · Cơ cấu XH – Giai cấp", "q": "Dưới góc độ chính trị – xã hội, Chủ nghĩa xã hội khoa học tập trung nghiên cứu cơ cấu xã hội nào?", "opts": ["Cơ cấu xã hội – giai cấp.", "Cơ cấu xã hội – dân cư.", "Cơ cấu xã hội – dân tộc.", "Cơ cấu xã hội – tôn giáo."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #87 · DOCX Q72", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 88, "chapter": "Ch.5 · Cơ cấu XH – Giai cấp", "q": "Chọn đáp án KHÔNG đúng. Các giai cấp, tầng lớp xã hội và nhóm xã hội cơ bản trong cơ cấu xã hội – giai cấp của thời kì quá độ lên CNXH là:", "opts": ["Giai cấp công nhân.", "Giai cấp tư bản.", "Giai cấp nông dân.", "Tầng lớp doanh nhân."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #215 · DOCX Q206", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 89, "chapter": "Ch.5 · Cơ cấu XH – Giai cấp", "q": "Yếu tố quyết định mối quan hệ hợp tác và gắn bó chặt chẽ với nhau trong cơ cấu xã hội – giai cấp của thời kì quá độ lên CNXH là:", "opts": ["Chung sức xây dựng xã hội mới, xã hội XHCN.", "Chung sức xây dựng xã hội mới, loại bỏ những thói hư tật xấu của xã hội cũ để lại.", "Chung sức cải tạo xã hội cũ, xây dựng xã hội mới trên mọi lĩnh vực.", "Đoàn kết, nhất trí trong xây dựng xã hội XHCN công bằng, giàu mạnh."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #218 · DOCX Q231", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 90, "chapter": "Ch.5 · Cơ cấu XH – Giai cấp", "q": "Trong hệ thống xã hội, mỗi loại hình cơ cấu xã hội có vị trí và vai trò:", "opts": ["Hợp tác với nhau.", "Phụ thuộc lẫn nhau.", "Song song ngang nhau.", "Không ngang nhau."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #298 · DOCX Q198", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 91, "chapter": "Ch.5 · Cơ cấu XH – Giai cấp", "q": "Loại hình nào của cơ cấu xã hội có vị trí quan trọng nhất?", "opts": ["Cơ cấu xã hội – giai cấp.", "Cơ cấu xã hội – dân cư.", "Cơ cấu xã hội – dân tộc.", "Cơ cấu xã hội – tôn giáo."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #31 · DOCX Q229", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 92, "chapter": "Ch.5 · Cơ cấu XH – Giai cấp", "q": "Chọn đáp án KHÔNG đúng. Cơ cấu xã hội – giai cấp của thời kỳ quá độ lên CNXH có những biến đổi mang tính qui luật là:", "opts": ["Bị qui định bởi cơ cấu kinh tế của thời kỳ quá độ lên CNXH.", "Biến đổi gắn liền với sự phát triển của cách mạng vô sản.", "Biến đổi phức tạp, đa dạng, làm xuất hiện các tầng lớp xã hội mới.", "Biến đổi trong mối quan hệ vừa đấu tranh, vừa liên minh."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #7 · DOCX Q220", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 93, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Sứ mệnh lịch sử của giai cấp công nhân xuất phát từ tiền đề kinh tế – xã hội với biểu hiện nổi bật:", "opts": ["Xã hội hoá sản xuất làm xuất hiện những tiền đề vật chất, thúc đẩy sự phát triển của xã hội, thúc đẩy sự vận động của mâu thuẫn cơ bản trong lòng phương thức sản xuất TBCN.", "Xã hội hoá sản xuất làm thúc đẩy mâu thuẫn giữa LLSX với tính chất chiếm hữu tư nhân TBCN về tư liệu sản xuất và sản sinh ra giai cấp công nhân, rèn luyện nó thành chủ thể để giải quyết mâu thuẫn.", "Giải quyết mâu thuẫn cơ bản về kinh tế và chính trị trong lòng phương thức sản xuất TBCN, đó là tính quy định khách quan, yêu cầu khách quan của sự vận động, phát triển của lịch sử từ TBCN lên CNXH.", "Thực hiện cuộc cách mạng của đại đa số mưu lợi ích cho tuyệt đại đa số, nhờ việc hướng tới xây dựng một xã hội mới dựa trên công hữu những tư liệu sản xuất chủ yếu của xã hội."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #90 · DOCX Q241", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 94, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Cơ cấu kinh tế trong thời kì quá độ lên CNXH vận động theo:", "opts": ["Cơ chế kế hoạch hoá, tập trung.", "Cơ chế thị trường, có sự can thiệp của nhà nước trong khủng hoảng kinh tế.", "Cơ chế thị trường, có sự quản lý của Nhà nước pháp quyền XHCN.", "Cơ chế thị trường tự do cạnh canh với vai trò bàn tay vô hình của nhà nước."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #242 · DOCX Q47", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 95, "chapter": "Ch.7 · Gia đình", "q": "Nội dung nào là một trong những phương hướng cơ bản của chính sách dân số ở nước ta?", "opts": ["Tăng cường công tác lãnh đạo và quản lí đối với công tác dân số.", "Tăng cường bộ máy Nhà nước đối với công tác dân số.", "Tiếp tục giảm tốc độ gia tằn dân số.", "Phân bố dân số hợp lí."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #244 · DOCX Q218", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 96, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Xu hướng biến đổi cơ cấu kinh tế ở mỗi quốc gia khi bắt đầu thời kỳ quá độ diễn ra khác nhau là bởi vì:", "opts": ["Do qui định bởi sự khác biệt về trình độ phát triển kinh tế, về hoàn cảnh, điều kiện lịch sử cụ thể của mỗi nước.", "Do qui định bởi sự khác biệt về trình độ phát triển xã hội, về hoàn cảnh, điều kiện lịch sử cụ thể của mỗi nước.", "Do qui định bởi sự khác biệt về trình độ phát triển lực lượng sản xuất, về hoàn cảnh, điều kiện lịch sử cụ thể của mỗi nước.", "Do qui định bởi sự khác biệt về trình độ phát triển phương thức sản xuất, về hoàn cảnh, điều kiện lịch sử cụ thể của mỗi nước."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #223 · DOCX Q250", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 97, "chapter": "Ch.1 · Nhập môn CNXHKH", "q": "Chủ nghĩa xã hội khoa học nghiên cứu đối tượng trong lĩnh vực:", "opts": ["Chính trị – xã hội của đời sống xã hội.", "Kinh tế – chính trị của đời sống xã hội.", "Văn hoá – xã hội của đời sống xã hội.", "Văn hoá – chính trị của đời sống xã hội."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #38 · DOCX Q125", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 98, "chapter": "Ch.5 · Cơ cấu XH – Giai cấp", "q": "Chọn đáp án KHÔNG đúng theo chủ nghĩa Mác – Lênin cơ cấu xã hội – giai cấp, xuất hiện các tầng lớp xã hội mới là:", "opts": ["Tầng lớp doanh nhân.", "Tầng lớp tiểu chủ.", "Tầng lớp tri thức mới.", "Tầng lớp những người giàu có và trung lưu."], "answer": 2, "status": "resolved_textbook", "tags": ["disputed"], "source": "Excel #224 · DOCX Q21", "excel_ans": 2, "docx_ans": 3, "note": "Lệch giữa 2 file: Excel (xanh) chọn [C] “Tầng lớp tri thức mới.”; DOCX (đậm+vàng) chọn nhầm [D] “Tầng lớp những người giàu có và trung lưu.”. Giáo trình liệt kê rõ các tầng lớp mới gồm: doanh nhân, tiểu chủ, những người giàu có và trung lưu → KHÔNG đúng là [C]."}, {"id": 99, "chapter": "Ch.5 · Cơ cấu XH – Giai cấp", "q": "Trong cơ cấu xã hội – giai cấp, giai cấp hay tầng lớp nào giữ vai trò chủ đạo, tiên phong trong quá trình công nghiệp hoá, hiện đại hoá?", "opts": ["Giai cấp tư bản.", "Tầng lớp trí thức mới.", "Đảng Cộng sản.", "Giai cấp công nhân."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #127 · DOCX Q224", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 100, "chapter": "Ch.2 · Giai cấp công nhân", "q": "C.Mác và Ph.Ăngghen bắt đầu nghiên cứu các phong trào đấu tranh của giai cấp công nhân ở đâu và thời gian nào?", "opts": ["Châu Âu, ở Anh, Pháp vào giữa thế kỷ XIX.", "Châu Âu, ở Đức, Liên Xô vào giữa thế kỷ XIX.", "Châu Mỹ, ở Mỹ, Cuba vào giữa thế kỷ XIX.", "Châu Âu, ở Anh, Pháp vào đầu thế kỷ XIX."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #70 · DOCX Q150", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 101, "chapter": "Ch.2 · Giai cấp công nhân", "q": "C.Mác và Ph.Ăngghen cho rằng nguyên nhân thất bại của phong trào đấu tranh của giai cấp công nhân chủ yếu là do:", "opts": ["Không có đường lối cách mạng đúng đắn.", "Giai cấp công nhân đơn độc.", "Không có Đảng Cộng sản lãnh đạo.", "Không đoàn kết quốc tế."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #167 · DOCX Q18", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 102, "chapter": "Ch.5 · Cơ cấu XH – Giai cấp", "q": "Quy luật đấu tranh giai cấp mang tính phổ biến cho sự phát triển của các xã hội có giai cấp là:", "opts": ["Giai cấp nào muốn bảo vệ lợi ích cho giai cấp mình thì phải đứng lên thực hiện cuộc đấu tranh cách mạng để tự giải phóng chính mình.", "Giai cấp nào muốn bảo vệ lợi ích cho giai cấp mình thì phải tổ chức một cuộc đấu tranh để tự giải phóng chính mình.", "Mỗi giai cấp đứng ở vị trí trung tâm đều phải tìm cách liên minh với các giai cấp, tầng lớp xã hội khác có lợi ích phù hợp với mình.", "Mỗi giai cấp muốn đạt được quyền lực đều phải tìm cách liên minh với các giai cấp, tầng lớp xã hội khác có lợi ích phù hợp với mình."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #121 · DOCX Q44", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 103, "chapter": "Ch.5 · Cơ cấu XH – Giai cấp", "q": "V.I.Lênin khẳng định liên minh công, nông là vấn đề mang tính […] để đảm bảo cho thắng lợi cho cách mạng tháng Mười Nga năm 1917. Chọn đáp án đúng nhất điền vào chỗ trống.", "opts": ["Sống còn.", "Khách quan.", "Cần thiết.", "Nguyên tắc."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #96 · DOCX Q41", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 104, "chapter": "Ch.5 · Cơ cấu XH – Giai cấp", "q": "V.I.Lênin chủ trương mở rộng khối liên minh công, nông với các tầng lớp trong xã hội trong bước đầu thời kỳ quá độ lên CNXH là một hình thức:", "opts": ["Liên minh đặc biệt.", "Liên minh cá biệt.", "Liên minh tất yếu khách quan.", "Liên minh tất yếu chủ quan."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #95 · DOCX Q71", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 105, "chapter": "Ch.5 · Cơ cấu XH – Giai cấp", "q": "Việc hình thành khối liên minh công, nông, trí trong thời kỳ quá độ lên CNXH xuất phát từ:", "opts": ["Nhu cầu của cuộc cách mạng khoa học công nghệ.", "Nhu cầu và lợi ích kinh tế của chính họ.", "Nhu cầu của công nghiệp hoá, hiện đại hoá.", "Nhu cầu trở thành lãnh đạo xã hội của giai cấp công nhân."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #113 · DOCX Q138", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 106, "chapter": "Ch.5 · Cơ cấu XH – Giai cấp", "q": "Chọn đáp án KHÔNG đúng. Trong giai đoạn đầu thời kỳ quá độ, cơ cấu xã hội – giai cấp ở Việt Nam có điểm nổi bật:", "opts": ["Sự biến đổi cơ cấu vừa đảm bảo tính phổ biến, vừa mang tính đặc thù của xã hội Việt Nam.", "Trong sự biến đổi của cơ cấu, vị trí của các giai cấp, tầng lớp xã hội ngày càng được khẳng định.", "Sự biến đổi cơ cấu phụ thuộc vào qui luật biến đổi cơ cấu xã hội – giai cấp trên thế giới.", "Trong sự biến đổi của cơ cấu, vai trò của các giai cấp, tầng lớp xã hội ngày càng được khẳng định."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #79 · DOCX Q54", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 107, "chapter": "Ch.5 · Cơ cấu XH – Giai cấp", "q": "Sự chuyển đổi trong cơ cấu kinh tế thị trường dẫn đến biến đổi trong cơ cấu xã hội – giai cấp, hình thành cơ cấu xã hội – giai cấp đa dạng hơn ở Việt Nam được bắt đầu từ thời điểm nào?", "opts": ["Sau cách mạng tháng Tám năm 1945.", "Sau cách mạng thống nhất đất nước năm 1975.", "Từ Đại hội VI của Đảng năm 1986.", "Từ Đại hội VII của Đảng năm 1991."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #148 · DOCX Q227", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 108, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Theo các nhà sáng lập chủ nghĩa xã hội khoa học, chủ nghĩa cộng sản ra đời dựa trên việc giải quyết mâu thuẫn giữa:", "opts": ["Sự ra đời của nền đại công nghiệp cơ khí với lợi ích của giai cấp vô sản.", "Sự phát triển của các công ty độc quyền với quyền lợi của đại bộ phận giai cấp công nhân.", "Sự phát triển của nhà nước tư bản độc quyền với quyền lợi của giai cấp vô sản và bần cùng hoá.", "Quan hệ sản xuất TBCN dựa trên chế độ chiếm hữu tư nhân tư bản chủ nghĩa với lực lượng sản xuất được cơ khí hoá, hiện đại hoá mang tính xã hội hoá cao."], "answer": 3, "status": "verified_both", "tags": ["form"], "source": "Excel #58 · DOCX Q131", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 109, "chapter": "Ch.5 · Cơ cấu XH – Giai cấp", "q": "Hiện nay ở Việt Nam, đội ngũ doanh nhân được Đảng chủ trương xây dựng thành:", "opts": ["Một đội ngũ đặc biệt.", "Một đội ngũ vững mạnh.", "Một đội ngũ tiềm năng.", "Một đội ngũ quan trọng."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #27 · DOCX Q140", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 110, "chapter": "Ch.5 · Cơ cấu XH – Giai cấp", "q": "Hiện nay ở Việt Nam, đội ngũ thanh niên được Đảng xác định là:", "opts": ["Giường cột của nước nhà, chủ nhân tương lai của đất nước.", "Mùa xuân của đất nước, chủ nhân tương lai của đất nước.", "Rường cột của nước nhà, chủ nhân tương lai của đất nước.", "Tuổi trẻ tương lai của đất nước."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #101 · DOCX Q82", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 111, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Theo V.I.Lênin nội dung cơ bản nhất khi bước vào thời kỳ quá độ lên CNXH là:", "opts": ["Chính trị đã chuyển trọng tâm sang kinh tế.", "Kinh tế đã chuyển trọng tâm sang chính trị.", "Chính trị đã chuyển trọng tâm sang chính trị trong lĩnh vực dân chủ.", "Chính trị đã chuyển trọng tâm sang chính trị trong lĩnh vực kinh tế."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #45 · DOCX Q39", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 112, "chapter": "Ch.5 · Cơ cấu XH – Giai cấp", "q": "Nội dung văn hoá, xã hội của liên minh giai cấp, tầng lớp ở Việt Nam đòi hỏi phải:", "opts": ["Gắn tăng trưởng kinh tế với phát triển văn hoá, phát triển, xây dựng con người và thực hiện tiến bộ, công bằng xã hội.", "Gắn tăng trưởng kinh tế với phát triển văn hoá, phát triển, xây dựng con người và thực hiện giải quyết việc làm cho người lao động.", "Gắn tăng trưởng kinh tế với phát triển văn hoá, thực hiện tiến bộ, công bằng xã hội.", "Gắn phát triển kinh tế với văn hoá, xây dựng con người mới và thực hiện tiến bộ, công bằng xã hội."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #152 · DOCX Q189", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 113, "chapter": "Ch.5 · Cơ cấu XH – Giai cấp", "q": "Đảng ta đề ra bao nhiêu phương hướng cơ bản để xây dựng cơ cấu xã hội – giai cấp và tăng cường khối liên minh giai cấp, tầng lớp trong xã hội Việt Nam?", "opts": ["Bốn phương hướng.", "Năm phương hướng.", "Sáu phương hướng.", "Tám phương hướng."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #36 · DOCX Q237", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 114, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Theo quan điểm của chủ nghĩa Mác – Lênin, dân tộc là quá trình phát triển lâu dài của xã hội loài người, trải qua các hình thức cộng đồng từ thấp đến cao:", "opts": ["Bộ lạc, bộ tộc, thị tộc, dân tộc.", "Bộ tộc, thị tộc, bộ lạc, dân tộc.", "Thị tộc, bộ lạc, bộ tộc, dân tộc.", "Thị tộc, công xã, bộ lạc, dân tộc."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #102 · DOCX Q106", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 115, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Theo quan điểm của chủ nghĩa Mác – Lênin, nguyên nhân nào quyết định sự biến đổi của cộng đồng dân tộc?", "opts": ["Sự biến đổi của các hình thức sở hữu.", "Sự biến đổi của các hình thức nhà nước.", "Sự biến đổi của lực lượng sản xuất.", "Sự biến đổi của phương thức sản xuất."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #153 · DOCX Q77", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 116, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Tiền đề để cải tạo toàn diện, sâu sắc và triệt để xã hội cũ và xây dựng thành công xã hội mới là:", "opts": ["Giai cấp công nhân giành được quyền bình đẳng với các giai cấp khác trong xã hội.", "Giai cấp công nhân giành lấy quyền lực thống trị xã hội.", "Giai cấp nông dân, người lao động giành lấy quyền lực xã hội.", "Giai cấp công nhân đánh bại được giai cấp tư bản giành lấy quyền lực xã hội."], "answer": 1, "status": "resolved_textbook", "tags": ["disputed"], "source": "Excel #74 · DOCX Q27", "excel_ans": 1, "docx_ans": 2, "note": "Lệch giữa 2 file: Excel (xanh) chọn [B]; DOCX (đậm+vàng) chọn nhầm [C] “Giai cấp nông dân...”. Giáo trình ghi nguyên văn: “Việc giai cấp công nhân giành lấy quyền lực thống trị xã hội là tiền đề để cải tạo toàn diện, sâu sắc và triệt để xã hội cũ...” → chọn [B]."}, {"id": 117, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Ở phương Đông, dân tộc được hình thành trên cơ sở:", "opts": ["Một cộng đồng kinh tế phát triển tới một mức độ nhất định.", "Một nền văn hoá, một tâm lý dân tộc đã phát triển tương đối chín muồi.", "Một cộng đồng văn minh đã phát triển tương đối cao.", "Một cộng đồng các bộ tộc liên kết lại với nhau."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #55 · DOCX Q40", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 118, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "“Chế độ dân chủ vô sản so với bất kỳ chế độ dân chủ tư sản nào cũng dân chủ hơn gấp triệu lần..” là phát biểu của ai?", "opts": ["C. Mác.", "V.I.Lênin.", "Ph.Ăngghen.", "Hồ Chí Minh."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #226 · DOCX Q236", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 119, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Dân tộc theo thuật ngữ tiếng Anh được viết là:", "opts": ["natie.", "nazioaren.", "nation.", "national."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #166 · DOCX Q66", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 120, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Theo quan điểm của chủ nghĩa Mác – Lênin, dân tộc được hiểu là:", "opts": ["Quốc gia dân tộc, tộc người.", "Cộng đồng người bao gồm nhiều tộc người.", "Cộng đồng người có chung lãnh thổ.", "Nhiều tộc người sinh sống trên một lãnh thổ."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #172 · DOCX Q36", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 121, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Chọn đáp án KHÔNG đúng. Tộc người là cộng đồng người được hình thành lâu dài trong lịch sử có đặc trưng cơ bản:", "opts": ["Cộng đồng về ngôn ngữ.", "Cộng đồng về kinh tế.", "Cộng đồng về văn hoá.", "Ý thức tự giác tộc người."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #277 · DOCX Q209", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 122, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "V.I.Lênin phát hiện xu thế khách quan của sự phát triển quan hệ dân tộc:", "opts": ["Dân tộc thiểu số lấy dân tộc đa số làm chuẩn.", "Dân tộc thiểu số có xu hướng tách ra thành dân tộc độc lập.", "Cộng đồng dân cư muốn tách ra để hình thành cộng đồng dân tộc độc lập.", "Dân tộc thiểu số đoàn kết lại với nhau hình thành cộng đồng dân tộc độc lập."], "answer": 2, "status": "resolved_textbook", "tags": ["disputed"], "source": "Excel #132 · DOCX Q26", "excel_ans": 2, "docx_ans": 3, "note": "Lệch giữa 2 file: Excel (xanh) chọn [C]; DOCX (đậm+vàng) chọn nhầm [D]. Giáo trình ghi nguyên văn xu hướng thứ nhất của Lênin: “cộng đồng dân cư muốn tách ra để hình thành cộng đồng dân tộc độc lập.” → chọn [C]."}, {"id": 123, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Nhà nước nào mà Lênin gọi là “nửa nhà nước”?", "opts": ["Nhà nước chủ nô.", "Nhà nước tư sản.", "Nhà nước XHCN.", "Nhà nước phong kiến."], "answer": 2, "status": "verified_both", "tags": ["form"], "source": "Excel #300 · DOCX Q87", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 124, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "“Các dân tộc hoàn toàn bình đẳng, các dân tộc được quyền tự quyết, liên hiệp công nhân tất cả các dân tộc lại”. Phát biểu này nằm trong tác phẩm nào?", "opts": ["Cương lĩnh dân tộc của chủ nghĩa Mác - Lênin.", "Cương lĩnh về các vấn đề dân tộc và vấn đề thuộc địa.", "Tuyên ngôn nhân quyền và dân quyền.", "Tuyên ngôn độc lập."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #136 · DOCX Q49", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 125, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Sứ mệnh lịch sử của giai cấp công nhân không phải là thay thế chế độ sở hữu tư nhân này bằng một chế độ sở hữu tư nhân khác mà là:", "opts": ["Xoá bỏ triệt để chế độ tư hữu về tư liệu sản xuất.", "Xoá bỏ triệt để chế độ công hữu về tư liệu sản xuất.", "Xoá bỏ triệt để chế độ tàn dư tư bản chủ nghĩa.", "Xoá bỏ triệt để chế độ tàn dư phong kiến."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #151 · DOCX Q164", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 126, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Quyền bình đẳng giữa các dân tộc là cơ sở để:", "opts": ["Thực hiện quyền dân tộc thuộc địa và xây dựng mối quan hệ đoàn kết giữa các dân tộc thuộc địa.", "Thực hiện quyền ngang nhau giữa các dân tộc thuộc địa và xây dựng mối quan hệ đoàn kết giữa các dân tộc thuộc địa.", "Thực hiện quyền dân tộc tự quyết và xây dựng mối quan hệ hữu nghị, hợp tác giữa các dân tộc.", "Thực hiện quyền dân tộc tự do và xây dựng mối quan hệ hữu nghị, hợp tác giữa các dân tộc."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #196 · DOCX Q210", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 127, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Quyền tự quyết dân tộc bao gồm:", "opts": ["Các dân tộc tự quyết định lấy vận mệnh và quyền tự lựa chọn chế độ chính trị.", "Các dân tộc thộc địa tự quyết định lấy vận mệnh và quyền tự lựa chọn chế độ chính trị.", "Các dân tộc có quyền tự lựa chọn chế độ chính trị và con đường phát triển cho dân tộc mình.", "Quyền tách ra thành lập một quốc gia dân tộc độc lập và quyền tự nguyện liên hiệp với dân tộc khác."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #267 · DOCX Q215", "excel_ans": 3, "docx_ans": 3, "note": "Giáo trình ghi nguyên văn: “Quyền tự quyết dân tộc bao gồm quyền tách ra thành lập một quốc gia dân tộc độc lập, đồng thời có quyền tự nguyện liên hiệp với dân tộc khác trên cơ sở bình đẳng.”"}, {"id": 128, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Theo V.I.Lênin, mục đích cao nhất, cuối cùng của những cải tạo xã hội chủ nghĩa là thực hiện theo nguyên tắc nào?", "opts": ["Làm theo năng lực, hưởng theo lao động.", "Làm theo lao động, hưởng theo năng lực.", "Làm theo năng lực, hưởng theo nhu cầu.", "Làm bao nhiêu, hưởng bấy nhiêu."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #112 · DOCX Q92", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 129, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Liên hiệp công nhân các dân tộc phản ánh sự thống nhất giữa:", "opts": ["Công nhân các nước thuộc địa với công nhân các nước chính quốc.", "Giải phóng dân tộc với giải phóng giai cấp.", "Vấn đề dân tộc thuộc địa với vấn đề vô sản chính quốc.", "Vấn đề dân tộc với vấn đề giai cấp."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #193 · DOCX Q45", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 130, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Giai đoạn đầu của hình thái kinh tế – xã hội cộng sản chủ nghĩa là:", "opts": ["Chủ nghĩa xã hội.", "Chủ nghĩa tư bản.", "Quá độ chủ nghĩa tư bản lên chủ nghĩa xã hội.", "Thời kì quá độ."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #252 · DOCX Q74", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 131, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Việt Nam hiện nay có bao nhiêu tộc người sinh sống trên lãnh thổ đất nước?", "opts": ["54 dân tộc, trong đó có 52 tộc người thiểu số.", "54 dân tộc, trong đó có 53 tộc người thiểu số.", "55 dân tộc, trong đó có 53 tộc người thiểu số.", "55 dân tộc, trong đó có 54 tộc người thiểu số."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #210 · DOCX Q10", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 132, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Trong Đại hội XI của Đảng nêu: “Đoàn kết dân tộc có vị trí […] quan trọng trong sự nghiệp cách mạng của nước ta”. Chọn đáp án đúng điền vào chỗ trống.", "opts": ["Đặc biệt.", "Sách lược.", "Vô cùng.", "Chiến lược."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #47 · DOCX Q30", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 133, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Những chính sách dân tộc của Đảng, Nhà nước Việt Nam hiện nay chú trọng:", "opts": ["Tính cách mạng và tiến bộ, đồng thời còn mang tính nhân văn sâu sắc.", "Tính tiên tiến, đậm đà bản sắc văn hoá dân tộc.", "Tính khoa học, cách mạng và tính toàn diện sâu sắc.", "Tính tiến bộ và công bằng xã hội."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #212 · DOCX Q28", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 134, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Những chính sách dân tộc của Đảng, Nhà nước Việt Nam hiện nay không cho phép:", "opts": ["Xây dựng tư tưởng văn hoá riêng biệt giữa các dân tộc anh em.", "Xuất hiện tư tưởng kì thị, chia rẽ dân tộc.", "Gây chia rẽ, mất đoàn kết trong nội bộ Đảng.", "Tiếp thu, giao lưu văn hoá với các dân tộc ở các quốc gia khác."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #175 · DOCX Q52", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 135, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Chọn đáp án đúng nhất. Theo chủ nghĩa Mác – Lênin bản chất của tôn giáo là:", "opts": ["Một hình thái ý thức xã hội phản ánh hư ảo hiện thực khách quan.", "Phản ánh hư ảo của những lực lượng bên ngoài chi phối cuộc sống hàng ngày của cong người.", "Một hiện tượng xã hội – văn hoá do con người sáng tạo ra, phản ánh ước mơ, suy nghĩ của họ.", "Một thực thể xã hội với các tiêu chí cơ bản: có niềm tin sâu sắc vào đấng siêu nhiên, thần linh."], "answer": 0, "status": "resolved_textbook", "tags": ["disputed"], "source": "Excel #208 · DOCX Q222", "excel_ans": 0, "docx_ans": 2, "note": "Lệch giữa các dấu đánh: Excel tô cam [A] và tô xanh [C]; DOCX tô đậm [C]. Tuy nhiên Giáo trình ghi nguyên văn mục “Thứ nhất: Bản chất của tôn giáo”: “tôn giáo là một hình thái ý thức xã hội phản ánh hư ảo hiện thực khách quan.” → Đáp án chuẩn giáo trình là [A] (lưu ý nếu đề thi chấm theo bản file đáp án cũ có thể là [C])."}, {"id": 136, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Thế giới quan của tôn giáo theo chủ nghĩa Mác – Lênin là gì?", "opts": ["Thế giới quan duy vật.", "Thế giới quan duy vật siêu hình.", "Thế giới quan duy tâm chủ quan.", "Thế giới quan duy tâm."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #271 · DOCX Q115", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 137, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Chọn đáp án KHÔNG đúng. Nguồn gốc của tôn giáo:", "opts": ["Nguồn gốc địa lý, lịch sử hình thành con người.", "Nguồn gốc tự nhiên, kinh tế – xã hội.", "Nguồn gốc nhận thức.", "Nguồn gốc tâm lý."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #22 · DOCX Q221", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 138, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Khi giải quyết các vấn đề tôn giáo trong thời kỳ quá độ lên CNXH cần đảm bảo mấy nguyên tắc cơ bản?", "opts": ["Ba nguyên tắc.", "Bốn nguyên tắc.", "Năm nguyên tắc.", "Sáu nguyên tắc."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #232 · DOCX Q67", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 139, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Nhà nước pháp quyền XHCN được xây dựng ở Việt Nam hiện nay gồm mấy đặc điểm cơ bản?", "opts": ["Sáu đặc điểm cơ bản.", "Năm đặc điểm cơ bản.", "Bảy đặc điểm cơ bản.", "Tám đặc điểm cơ bản."], "answer": 0, "status": "verified_both", "tags": ["form"], "source": "Excel #268 · DOCX Q80", "excel_ans": 0, "docx_ans": 0, "note": "Excel tô xanh [A] “Sáu đặc điểm cơ bản” và tô cam [C] “Bảy”; DOCX chọn [A]. Giáo trình mục 3.2.1 liệt kê chính xác 6 đặc điểm (Thứ nhất → Thứ sáu). Xuất hiện 2 lần trong đề Form (Câu 17 & 28)."}, {"id": 140, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Hiện nay Việt Nam có bao nhiêu tôn giáo được công nhận tư cách pháp nhân?", "opts": ["11 Tôn giáo.", "12 Tôn giáo.", "13 Tôn giáo.", "14 Tôn giáo."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #292 · DOCX Q102", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 141, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Trong chính sách tôn giáo của Đảng và Nhà nước ta hiện nay, nội dung cốt lõi của công tác tôn giáo là:", "opts": ["Công tác vận động quần chúng nêu cao tinh thần yêu nước, ý thức bảo vệ độc lập và thống nhất Tổ quốc.", "Công tác giáo dục quần chúng nêu cao tinh thần yêu nước, ý thức bảo vệ độc lập và thống nhất Tổ quốc.", "Công tác tuyên truyền tư tưởng tốt đẹp của tôn giáo, ý thức bảo vệ độc lập và thống nhất Tổ quốc.", "Công tác đào tạo quần chúng nêu cao tinh thần yêu nước, ý thức bảo vệ độc lập và thống nhất Tổ quốc."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #278 · DOCX Q185", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 142, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Giai cấp công nhân Việt Nam bao gồm lực lượng nào? Chọn phương án đúng nhất.", "opts": ["Lao động chân tay và trí óc, làm công hưởng lương trong các loại hình sản xuất, kinh doanh và dịch vụ công nghiệp.", "Lao động giản đơn và trừu tượng, làm công hưởng lương trong các loại hình sản xuất, kinh doanh và dịch vụ công nghiệp.", "Lao động phức tạp và giản đơn, làm công hưởng lương trong các loại hình sản xuất, kinh doanh và dịch vụ công nghiệp.", "Lao động trí thức và giản đơn, làm công hưởng lương trong các loại hình sản xuất, kinh doanh, dịch vụ có tính chất công nghiệp."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #272 · DOCX Q246", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 143, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Để giải quyết mối quan hệ dân tộc và tôn giáo ở Việt Nam hiện nay cần quán triệt mấy quan điểm?", "opts": ["Hai quan điểm chính.", "Ba quan điểm chính.", "Hai quan điểm chính và một quan điểm phụ.", "Ba quan điểm chính và một quan điểm phụ."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #138 · DOCX Q63", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 144, "chapter": "Ch.7 · Gia đình", "q": "Chọn đáp án đúng nhất. Quan niệm gia đình được hiểu là:", "opts": ["Một cộng đồng người cá biệt, có vai trò xây dựng nên một xã hội.", "Hai người kết hôn, tiến tới việc sinh dưỡng thế hệ tương lai của loài người.", "Một cộng đồng người đặc biệt, có vai trò quyết định đến sự tồn tại và phát triển của xã hội.", "Một đơn vị đặc biệt quan trọng, là viên gạch đầu tiên để xây dựng nên ngôi nhà xã hội."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #6 · DOCX Q151", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 145, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Dân chủ XHCN đánh dấu sự manh nha ra đời từ thực tiễn nào?", "opts": ["Công nghiệp hơi nước ở Anh năm 1791.", "Đấu tranh giai cấp ở Pháp và Công xã Pari năm 1871.", "Đấu tranh giành chính quyền ở Mỹ năm 1776.", "Cách mạng Tháng 10/1917 ở Nga."], "answer": 1, "status": "verified_both", "tags": ["form"], "source": "Excel #194 · DOCX Q165", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 146, "chapter": "Ch.7 · Gia đình", "q": "Cơ sở nào là nền tảng để giữ gìn quan hệ hôn nhân gia đình tốt đẹp?", "opts": ["Hạnh phúc.", "Kinh tế.", "Môn đăng, hộ đối.", "Cảm xúc."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #260 · DOCX Q7", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 147, "chapter": "Ch.7 · Gia đình", "q": "Mối quan hệ nào sau đây không phải là quan hệ huyết thống trong gia đình?", "opts": ["Ông nội – Cháu nội.", "Vợ – Chồng.", "Con Cô – Con cậu.", "Anh trai – Em gái."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #115 · DOCX Q166", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 148, "chapter": "Ch.7 · Gia đình", "q": "Chọn đáp án KHÔNG đúng. Vị trí của gia đình trong xã hội:", "opts": ["Gia đình là tế bào của xã hội.", "Gia đình là tổ ấm, mang lại giá trị hạnh phúc, sự hài hoà trong đời sống cá nhân của mỗi thành viên.", "Gia đình là viên gạch đầu tiên xây dựng ngôi nhà xã hội.", "Gia đình là cầu nối giữa cá nhân với xã hội."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #3 · DOCX Q91", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 149, "chapter": "Ch.7 · Gia đình", "q": "Chọn đáp án đúng nhất. Gia đình có vai trò quyết định đối với:", "opts": ["Cuộc sống cá nhân của tất cả các thành viên trong gia đình.", "Giáo dục tư tưởng lối sống cho các thành viên trong gia đình.", "Chính sách xã hội hoá giáo dục.", "Sự tồn tại, vận động và phát triển của xã hội."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #245 · DOCX Q211", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 150, "chapter": "Ch.7 · Gia đình", "q": "“Với việc sản xuất ra tư liệu tiêu dùng, tư liệu sản xuất, tái sản xuất ra con người, gia đình như một tế bào tự nhiên, là một đơn vị cơ sở để tạo nên cơ thể – xã hội”. Câu trích dẫn này của ai?", "opts": ["Hồ Chí Minh.", "V.I.Lênin.", "C.Mác.", "Ph.Ăngghen."], "answer": 0, "status": "flagged_note", "tags": ["disputed"], "source": "Excel #28 · DOCX Q143", "excel_ans": 0, "docx_ans": 0, "note": "Cả Excel (tô xanh) và DOCX (đậm) đều chọn “Hồ Chí Minh.” (Excel tô cam thêm “Ph.Ăngghen.”). Trong giáo trình, đoạn trích ngay trước câu này là của Ph.Ăngghen, còn câu hỏi là lời diễn giải của giáo trình. Nếu thi theo đáp án ngân hàng cũ hãy chọn “Hồ Chí Minh.” nhưng lưu ý dấu cam nghi ngờ trong Excel!"}, {"id": 151, "chapter": "Ch.7 · Gia đình", "q": "Chọn đáp án đúng nhất. Gia đình có ảnh hưởng rất lớn đối với:", "opts": ["Mối quan hệ giữa các thành viên trong xã hội.", "Sự hình thành và phát triển nhân cách của từng người.", "Mối quan hệ giữa các thành viên trong gia đình.", "Sự tồn tại, vận động và phát triển của xã hội."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #111 · DOCX Q37", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 152, "chapter": "Ch.7 · Gia đình", "q": "Trong xã hội phong kiến để duy trì chế độ bóc lột với quan hệ gia trưởng thì qui định đối với người phụ nữ là:", "opts": ["Chung thuỷ một chồng, nội trợ gia đình.", "Cha mẹ đặt đâu con ngồi đấy.", "Tuân thủ đầy đủ “tàm tòng”, “tứ đức”.", "Công, dung, ngôn, hạnh, hiếu thảo trong gia đình."], "answer": 2, "status": "resolved_textbook", "tags": ["disputed"], "source": "Excel #9 · DOCX Q157", "excel_ans": 2, "docx_ans": 0, "note": "Lệch giữa 2 file: Excel (xanh) chọn [C] “Tuân thủ đầy đủ ‘tàm tòng’, ‘tứ đức’.”; DOCX (đậm) đánh nhầm [A]. Trong xã hội phong kiến, phụ nữ bị ràng buộc bởi tam tòng, tứ đức → chọn [C]."}, {"id": 153, "chapter": "Ch.7 · Gia đình", "q": "Hồ Chí Minh khẳng định: “Nếu không giải phóng phụ nữ là xây dựng chủ nghĩa xã hội […]”. Chọn đáp án đúng điền vào chỗ trống.", "opts": ["Công bằng.", "Văn minh.", "Một nữa.", "Không công bằng."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #24 · DOCX Q75", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 154, "chapter": "Ch.7 · Gia đình", "q": "Trong chức năng giáo dục con người cần coi trọng:", "opts": ["Giáo dục của gia đình phải gắn liền với giáo dục của xã hội.", "Giáo dục của gia đình hơn giáo dục của xã hội.", "Giáo dục của xã hội hơn giáo dục của gia đình.", "Giáo dục xã hội, nhà trường phải đáp ứng yêu cầu lao động của xã hội."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #93 · DOCX Q97", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 155, "chapter": "Ch.7 · Gia đình", "q": "Một trong những phương án để nâng cao chất lượng dân số ở nước ta là:", "opts": ["Nâng cao hiểu biết của người dân về sức khỏe sinh sản.", "Nâng cao đời sống của nhân dân.", "Nâng cao vai trò của gia đình.", "Nâng cao hiểu quả của công tác dân số."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #243 · DOCX Q24", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 156, "chapter": "Ch.7 · Gia đình", "q": "Đặc thù của gia đình khác với các đơn vị kinh tế khác là ở chổ:", "opts": ["Tài chính làm ra của gia đình nhỏ hơn rất nhiều so với các đơn vị kinh tế khác trong xã hội.", "Gia đình là đơn vị duy nhất sản xuất và tái sản xuất ra sức lao động cho xã hội.", "Gia đình là đơn vị duy nhất tham gia vào quá trình tái sản xuất ra sức lao động cho xã hội.", "Gia đình tham gia trực tiếp vào sản xuất và tái sản xuất tư liệu tiêu dùng."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #234 · DOCX Q109", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 157, "chapter": "Ch.7 · Gia đình", "q": "Tiêu dùng hợp lý trong gia đình có nghĩa là:", "opts": ["Sử dụng hết các khoản thu nhập trong gia đình cho chi tiêu hàng tháng.", "Sử dụng tối đa các khoản thu nhập của các thành viên để đảm bảo đời sống vật chất và tinh thần của họ.", "Sử dụng hợp lý các khoản thu nhập của các thành viên trong gia đình, đảm bảo đời sống vật chất, tinh thần của họ.", "Sử dụng hiệu quá các khoản thu nhập của các thành viên trong gia đình vào trong việc đầu tư sinh lời."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #131 · DOCX Q8", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 158, "chapter": "Ch.7 · Gia đình", "q": "Chức năng văn hoá của gia đình là:", "opts": ["Thể hiện trình độ học vấn của các thành viên trong gia đình ấy.", "Thể hiện trình độ văn hoá của các thành viên trong gia đình.", "Giáo hoá, cảm hoá, chỗ dựa tinh thần cho các thành viên trong gia đình.", "Nơi lưu giữ, sáng tạo và thụ hưởng truyền thống văn hoá tốt đẹp của dân tộc, tộc người."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #190 · DOCX Q12", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 159, "chapter": "Ch.7 · Gia đình", "q": "Chức năng chính trị của gia đình thể hiện:", "opts": ["Nơi tổ chức thực hiện và hưởng lợi từ chính sách, pháp luật của nhà nước và quy chế của làng xã.", "Nơi thể hiện quyền lực chính trị của Nhà nước đối với công dân.", "Nơi thể hiện quyền lực chính trị của công dân đối với Nhà nước.", "Nơi thể hiện trách nhiệm và nghĩa vụ của công dân đối với xây dựng hệ thống chính trị xã hội."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #145 · DOCX Q104", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 160, "chapter": "Ch.7 · Gia đình", "q": "Cơ sở kinh tế – xã hội để xây dựng gia đình trong thời kỳ quá độ lên CNXH là:", "opts": ["Sự phát triển của cơ sở hạ tầng và kiến trúc thượng tầng phù hợp.", "Sự phát triển của lực lượng sản xuất và quan hệ sản xuất mới, XHCN.", "Sự phát triển của nền kinh tế khiến cho thu nhập lao động gia tăng.", "Sự phát triển của các cuộc cách mạng về khoa học công nghệ làm biến đổi phương thức sản xuất."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #299 · DOCX Q85", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 161, "chapter": "Ch.7 · Gia đình", "q": "“Bước thứ hai và là bước chủ yếu là thủ tiêu chế độ tư hữu ruộng đất…có như thế mới mở đường giải phóng hoàn toàn và thật sự cho phụ nữ, thủ tiêu được chế độ nô lệ gia đình”. Phát biểu này của ai?", "opts": ["Hồ Chí Minh.", "C.Mác.", "V.I.Lênin.", "Ph.Ăngghen."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #205 · DOCX Q169", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 162, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Chọn cụm từ đúng vào chỗ trống: “Chỉ có…là giai cấp duy nhất không có lợi ích riêng với nghĩa là tư hữu”.", "opts": ["Giai cấp tư sản.", "Giai cấp công nhân.", "Giai cấp nông dân.", "Giai cấp vô sản."], "answer": 1, "status": "verified_both", "tags": ["form"], "source": "Excel #238 · DOCX Q76", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 163, "chapter": "Ch.7 · Gia đình", "q": "Cơ sở chính trị – xã hội để xây dựng gia đình trong thời kỳ quá độ lên CNXH là:", "opts": ["Thiết lập nhà nước của giai cấp công nhân và nhân dân lao động.", "Thiết lập chính quyền thuộc về các tầng lớp nhân dân lao động.", "Thiết lập các cơ quan hành chính Nhà nước trong sạch, vững mạnh, hoạt động có hiệu quả.", "Xây dựng Đảng trong sạch, vững mạnh, hoạt động có hiệu quả."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #15 · DOCX Q101", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 164, "chapter": "Ch.7 · Gia đình", "q": "Công cụ để xoá bỏ những lệ cũ, lạc hậu, đè nặng lên vai người phụ nữ đồng thời thực hiện giải phóng phụ nũ và bảo vệ hạnh phúc gia đình trong thời kỳ quá độ lên CNXH là gì?", "opts": ["Luật pháp nghiêm minh.", "Nhà nước pháp quyền.", "Hội liên hiệp phụ nữ.", "Đạo đức XHCN."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #180 · DOCX Q228", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 165, "chapter": "Ch.7 · Gia đình", "q": "Theo các nhà nghiên cứu CNHX khoa học, việc xây dựng gia đình dựa trên cơ sở kinh tế, chính trị mà thiếu đi cơ sở văn hoá thì dẫn đến:", "opts": ["Việc xây dựng gia đình sẽ khó khăn trăm bề.", "Việc xây dựng gia đình sẽ không đảm bảo được hạnh phúc.", "Việc xây dựng gia đình sẽ lệch lạc, không đạt hiệu quả cao.", "Việc xây dựng gia đình sẽ không đạt được gia đình văn hoá."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #61 · DOCX Q148", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 166, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Giai cấp công nhân muốn thực hiện cuộc cách mạng triệt để phải thông qua đội tiên phong là:", "opts": ["Đảng Cộng sản Bônsevich.", "Đảng Cộng sản Việt Nam.", "Quốc tế Cộng sản.", "Đảng Cộng sản."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #247 · DOCX Q234", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 167, "chapter": "Ch.7 · Gia đình", "q": "“Hôn nhân tự nguyện là đảm bảo cho nam nữ có quyền tự do trong kết hôn, không chấp nhận sự áp đặt của cha mẹ”. Hiểu câu nói này như thế nào?", "opts": ["Cha mẹ không áp đặt hôn nhân mà chỉ quan tâm, hướng dẫn con cái có nhận thức đúng, có trách nhiệm trong việc kết hôn.", "Cha mẹ không nên chỉ định đối tượng kết hôn cho con cái, mà chỉ mang tính chất giới thiệu những đối tượng nên kết hôn.", "Cha mẹ hoàn toàn không có quyền can thiệp vào cuộc sống hôn nhân của con cái.", "Cha mẹ chỉ nên đứng phía sau hỗ trợ, giúp đỡ nuôi dạy con cháu."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #255 · DOCX Q81", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 168, "chapter": "Ch.7 · Gia đình", "q": "Chọn đáp án đúng nhất. Theo Ph.Ăngghen, hôn nhân tiến bộ còn là:", "opts": ["Quyền bình đẳng giữa nam và nữ trong hôn nhân.", "Bao hàm cả quyền tự do ly hôn khi tình yêu không còn nữa.", "Quyền bình đẳng về kinh tế giữa các thành viên trong gia đình.", "Quyền bình đẳng trong nuôi dạy con cái trong gia đình."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #46 · DOCX Q88", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 169, "chapter": "Ch.7 · Gia đình", "q": "Chọn đáp án đúng nhất. Kết quả tất yếu của hôn nhân xuất phát từ tình yêu:", "opts": ["Gia đình hạnh phúc.", "Kết hôn.", "Hôn nhân một vợ một chồng.", "Được sự chứng nhận của pháp luật."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #13 · DOCX Q162", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 170, "chapter": "Ch.7 · Gia đình", "q": "Quan hệ hôn nhân, gia đình là vấn đề của:", "opts": ["Riêng tư của mỗi gia đình.", "Riêng tư của mỗi cá nhân.", "Nhà nước quản lý.", "Quan hệ xã hội."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #163 · DOCX Q107", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 171, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Nhà nước thể hiện ý chí, lợi ích và nguyện vọng của nhân dân là nói đến đặc điểm nào dưới đây?", "opts": ["Tính xã hội.", "Tính nhân dân.", "Tính giai cấp.", "Tính quần chúng."], "answer": 0, "status": "corrected_by_form", "tags": ["form", "disputed", "form_fix"], "source": "Excel #12 · DOCX Q79", "excel_ans": 1, "docx_ans": 1, "note": "Hiệu chỉnh quan trọng từ đề Google Form thật (Câu 30): Cả Excel và DOCX đều ghi “Tính nhân dân.”, nhưng hệ thống chấm Google Form của môn học chấm đúng là “Tính xã hội.” (thuộc tính thể hiện ý chí, lợi ích chung của toàn xã hội, phân biệt với tính giai cấp)."}, {"id": 172, "chapter": "Ch.7 · Gia đình", "q": "Gia đình Việt Nam hiện nay có thể được gọi là:", "opts": ["Gia đình quá độ từ xã hội nông nghiệp cổ truyền sang xã hội công nghiệp hiện đại.", "Gia đình hiện đại hoá với lối sống mới, nếp sống mới.", "Gia đình văn hoá với các giá trị truyền thống của dân tộc được bảo tồn và truyền lưu.", "Gia đình mang văn hoá đặc tính của Phương Đông."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #80 · DOCX Q23", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 173, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Theo C.Mác và Ph.Ăngghen, hình thái kinh tế – xã hội cộng sản chủ nghĩa phát triển:", "opts": ["Bỏ qua giai đoạn phong kiến tiến thẳng lên chủ nghĩa tư bản.", "Bỏ qua giai đoạn phát triển tư bản tiến thẳng lên chủ nghĩa xã hội.", "Từ thấp đến cao qua 2 giai đoạn, giai đoạn thấp và giai đoạn cao – giai đoạn cộng sản chủ nghĩa.", "Qua 2 giai đoạn, giai đoạn quá độ lên chủ nghĩa xã hội, giai đoạn chủ nghĩa cộng sản."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #199 · DOCX Q86", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 174, "chapter": "Ch.7 · Gia đình", "q": "Chọn đáp án đúng. Trong xã hội Việt Nam hiện nay, sự biến đổi chức năng giáo dục:", "opts": ["Giáo dục gia đình là cơ sở của giáo dục xã hội.", "Giáo dục gia đình gắn bó mật thiết với giáo dục xã hội.", "Giáo dục xã hội bao trùm lên giáo dục gia đình.", "Giáo dục xã hội song song với giáo dục gia đình."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #174 · DOCX Q96", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 175, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Văn kiện nào đánh dấu sự ra đời của chủ nghĩa xã hội khoa học?", "opts": ["Tuyên ngôn của Đảng Cộng sản.", "Tuyên ngôn độc lập Mỹ – 1776.", "Tuyên ngôn nhân quyền và dân quyền Pháp – 1791.", "Tuyên ngôn Đảng Cộng sản Việt Nam."], "answer": 0, "status": "resolved_textbook", "tags": ["disputed"], "source": "Excel #34.99 · DOCX Q144", "excel_ans": 0, "docx_ans": 3, "note": "Lệch do DOCX bị ghép lỗi ở câu 144–145. Excel (xanh) và Giáo trình đều xác nhận nguyên văn: “Tuyên ngôn của Đảng Cộng sản đánh dấu sự ra đời của chủ nghĩa xã hội khoa học.”"}, {"id": 176, "chapter": "Ch.1 · Nhập môn CNXHKH", "q": "Chủ nghĩa xã hội khoa học trình bày bao nhiêu luận điểm cơ bản?", "opts": ["3 luận điểm.", "5 luận điểm.", "6 luận điểm.", "4 luận điểm."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #284 · DOCX Q5", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 177, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Các dân tộc trong cộng đồng Việt Nam bình đẳng, đoàn kết, tương trợ và giúp đỡ lẫn nhau cùng tiến bộ là:", "opts": ["Điểm mới trong xã hội Việt Nam.", "Đặc trưng cơ bản của chủ nghĩa xã hội ở Việt Nam.", "Biểu hiện của sự phát triển của các dân tộc.", "Đặc trưng quan trọng để xây dựng và phát triển đất nước."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #248 · DOCX Q201", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 178, "chapter": "Ch.1 · Nhập môn CNXHKH", "q": "Sự hình thành và phát triển của Chủ nghĩa xã hội khoa học trải qua mấy giai đoạn?", "opts": ["3 giai đoạn.", "2 giai đoạn.", "4 giai đoạn.", "5 giai đoạn."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #265 · DOCX Q207", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 179, "chapter": "Ch.5 · Cơ cấu XH – Giai cấp", "q": "Chọn đáp án đúng nhất theo chủ nghĩa Mác – Lênin chỉ ra điều kiện chủ quan để giai cấp công nhân hoàn thành sứ mệnh lịch sử của mình. Đó là:", "opts": ["Sự phát triển của bản thân giai cấp công nhân cả về số lượng và chất lượng.", "Sự xuất hiện của chính đảng vô sản kiểu mới của giai cấp công nhân.", "Sự liên minh giữa giai cấp công nhân với giai cấp nông dân và các tầng lớp lao động khác.", "Sự liên minh giữa Công – Nông – Các tầng lớp lao động khác do giai cấp công nhân lãnh đạo với sự phát triển về số lượng, chất lượng và thông qua đội tiên phong là Đảng Cộng sản."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #222 · DOCX Q53", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 180, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Chọn đáp án đúng nhất. V.I.Lênin phát hiện xu thế khách quan của sự phát triển quan hệ dân tộc:", "opts": ["Các dân tộc tộc người trong một quốc gia đoàn kết lại với nhau chống thế lực thù địch.", "Các dân tộc tộc người trong một quốc gia tự nguyện đoàn kết lại với nhau chống thế lực thù địch.", "Các dân tộc ở nhiều quốc gia thuộc địa khác nhau liên hiệp lại với nhau để xoá bỏ ách đô hộ của phong kiến thực dân.", "Các dân tộc trong từng quốc gia, các dân tộc ở nhiều quốc gia muốn liên hiệp lại với nhau."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #185 · DOCX Q11", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 181, "chapter": "Ch.1 · Nhập môn CNXHKH", "q": "Chủ nghĩa xã hội khoa học ra đời từ tiền đề là:", "opts": ["Sự chuyển biến lập trường triết học và lập trường chính trị của C. Mác và Ph. Ăngghen.", "Sự chuyển biến lập trường triết học và lập trường chính trị của Lênin.", "Sự chuyển biến lập trường triết học và lập trường chính trị của C. Mác; Ph. Ăngghen và Lênin.", "Sự chuyển biến lập trường triết học và lập trường chính trị từ duy tâm sang duy vật."], "answer": 0, "status": "verified_both", "tags": ["form"], "source": "Excel #66 · DOCX Q152", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 182, "chapter": "Ch.1 · Nhập môn CNXHKH", "q": "Sự ra đời của chủ nghĩa xã hội khoa học dựa vào điều kiện nào?", "opts": ["Điều kiện kinh tế, xã hội, khoa học tự nhiên.", "Điều kiện kinh tế, xã hội, khoa học tự nhiên, tư tưởng lý luận.", "Điều kiện xã hội, khoa học tự nhiên, tư tưởng lý luận.", "Điều kiện kinh tế, xã hội, tư tưởng lý luận."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #89 · DOCX Q20", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 183, "chapter": "Ch.1 · Nhập môn CNXHKH", "q": "Chủ nghĩa xã hội khoa học là:", "opts": ["Chủ nghĩa Mác – Lênin, luận giải từ các giác độ triết học, kinh tế học chính trị, chính trị xã hội từ sự chuyển biến tất yếu của xã hội loài người.", "Một trong ba bộ phận hợp thành chủ nghĩa Mác – Lênin.", "Những yếu tố từ đó nảy sinh ra chế độ tương lai.", "Chủ nghĩa Mác – Lênin, luận giải từ các giác độ triết học, kinh tế học chính trị, chính trị xã hội từ sự chuyển biến tất yếu của xã hội loài người; một trong ba bộ phận hợp thành chủ nghĩa Mác – Lênin."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #130 · DOCX Q13", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 184, "chapter": "Ch.1 · Nhập môn CNXHKH", "q": "Cơ sở phương pháp luận cho các nhà sáng lập chủ nghĩa xã hội khoa học là:", "opts": ["Học thuyết Tiến hoá; Định luật Neuton; Định luật Talet.", "Học thuyết Tiến hoá; Định luật Neuton; Học thuyết tế bào.", "Học thuyết Tiến hoá; Định luật Bảo toàn và chuyển hoá năng lượng; Học thuyết tế bào.", "Học thuyết Tiến hoá; Định luật Neuton; Định luật Bảo toàn và chuyển hoá năng lượng."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #5 · DOCX Q170", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 185, "chapter": "Ch.1 · Nhập môn CNXHKH", "q": "Tiền đề tư tưởng lý luận cho sự ra đời của chủ nghĩa xã hội khoa học là:", "opts": ["Triết học cổ điển Đức; Kinh tế chính trị học cổ điển Anh; Chủ nghĩa không tưởng phê phán.", "Triết học cổ điển Anh; Kinh tế chính trị học cổ điển Anh; Chủ nghĩa phê phán.", "Triết học cổ điển Pháp; Kinh tế chính trị học cổ điển Anh; Chủ nghĩa không tưởng phê phán.", "Triết học Mác - Lênin; Kinh tế chính trị học cổ điển Anh; Chủ nghĩa không tưởng phê phán."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #228 · DOCX Q168", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 186, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Chọn đáp án KHÔNG đúng. Ưu điểm của chủ nghĩa xã hội không tưởng là:", "opts": ["Thể hiện tinh thần phê phán, lên án chế độ quân chủ chuyên chế và chế độ TBCN bất công.", "Đưa ra nhiều luận điểm có giá trị về xã hội tương lai; về tổ chức sản xuất, phân phối; vai trò của khoa học, công nghệ; giải phóng lao động, giải phóng phụ nữ.", "Thức tỉnh giai cấp công nhân và người lao động trong cuộc đấu tranh chống chế độ quân chủ chuyên chế và chế độ TBCN bất công.", "Giúp chủ nghĩa tư bản chuyển từ tự do cạnh tranh sang độc quyền, chuẩn bị nền tảng kinh tế, xã hội cho giai cấp công nhân."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #100 · DOCX Q149", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 187, "chapter": "Ch.1 · Nhập môn CNXHKH", "q": "Trong tác phẩm nào sau đây phản ánh hạn chế của chủ nghĩa xã hội không tưởng:", "opts": ["Tuyên ngôn Đảng Cộng sản – Mác, Ăngghen.", "Ba nguồn gốc, ba bộ phận hợp thành chủ nghĩa Mác – V.I.Lênin.", "Chống Đuyrinh – Ph.Ăngghen.", "Làm gì? - V.I.Lênin."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #231 · DOCX Q205", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 188, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Phát kiến vĩ đại nào của Ph. Ăngghen và C. Mác để khắc phục hạn chế của chủ nghĩa xã hội không tưởng?", "opts": ["Chủ nghĩa duy vật lịch sử.", "Học thuyết về giá trị thặng dư.", "Học thuyết về sứ mệnh lịch sử toàn thế giới của giai cấp công nhân.", "Chủ nghĩa duy vật biện chứng."], "answer": 2, "status": "verified_both", "tags": ["form"], "source": "Excel #253 · DOCX Q212", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 189, "chapter": "Ch.2 · Giai cấp công nhân", "q": "“Sự diệt vong không tránh khỏi của CNTB và sự thắng lợi tất yếu của CNXH” là luận chứng và khẳng định về phương diện chính trị – xã hội của:", "opts": ["Học thuyết về giá trị thặng dư.", "Chủ nghĩa duy vật lịch sử.", "Chủ nghĩa duy vật biện chứng.", "Học thuyết về sứ mệnh lịch sử toàn thế giới của giai cấp công nhân."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #207 · DOCX Q111", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 190, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Tác phẩm kinh điển chủ yếu của chủ nghĩa xã hội khoa học là:", "opts": ["Tuyên ngôn của Đảng Cộng sản.", "Tuyên ngôn Đảng Cộng sản Việt Nam.", "Học thuyết về sứ mệnh lịch sử toàn thế giới của giai cấp công nhân.", "Học thuyết về giá trị thặng dư."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #285 · DOCX Q130", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 191, "chapter": "Ch.1 · Nhập môn CNXHKH", "q": "Luận điểm nào sau đây không thuộc chủ nghĩa xã hội khoa học:", "opts": ["Logic phát triển tất yếu của xã hội là sự sụp đổ của của CNTB và sự thắng lợi của CNXH.", "Tính tất yếu của xã hội loài người là phải trải qua giai đoạn CNTB đi lên CNCS.", "Giai cấp công nhân là đội tiên phong xây dựng CNXH, có sứ mệnh thủ tiêu CNTB.", "Người cộng sản trên thế giới đoàn kết lại, liên minh lực lượng dân chủ đánh đổ chế độ phong kiến và TBCN. Tiến hành cuộc cách mạng không ngừng, có chiến lược, sách lược khôn khéo và kiên quyết."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #53 · DOCX Q95", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 192, "chapter": "Ch.1 · Nhập môn CNXHKH", "q": "Tác phẩm chủ yếu và cơ bản trình bày chủ nghĩa xã hội khoa học là:", "opts": ["Chống Đuyrinh – Ph.Ăngghen.", "Làm gì? - V.I.Lênin.", "Bộ Tư bản – C.Mác.", "Tình cảnh nước Anh – Ph.Ăngghen."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #21 · DOCX Q225", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 193, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Các tôn giáo hiện nay ở Việt Nam hoạt động:", "opts": ["Không cần dựa trên quy chuẩn pháp luật.", "Không cần dựa trên quy chuẩn đạo đức.", "Đan xen, hỗ trợ với nhau cùng phát triển.", "Bình đẳng trong khuôn khổ pháp luật."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #293 · DOCX Q200", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 194, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Để thực hiện được quyền bình đẳng dân tộc, trước hết:", "opts": ["Phải thủ tiêu giai cấp tư sản.", "Phải thủ tiêu tình trạng áp bức giai cấp.", "Phải thủ tiêu nhà nước tư sản.", "Phải thủ tiêu bất bình đẳng giữa các dân tộc."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #157 · DOCX Q239", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 195, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Dựa trên cơ sở tổng kết kinh nghiệm cuộc cách mạng trong giai đoạn nào của giai cấp công nhân, Ph.Ăngghen và C.Mác tiếp tục phát triển nội dung của chủ nghĩa xã hội khoa học?", "opts": ["Từ năm 1948 đến 1952.", "Từ năm 1748 đến 1752.", "Từ năm 1850 đến 1852.", "Từ năm 1848 đến 1852."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #1 · DOCX Q242", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 196, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Nội dung nào sau đây thuộc nội dung bổ sung của Ph.Ăngghen và C.Mác vào chủ nghĩa xã hội khoa học thời kì sau Công xã Pari đến 1895?", "opts": ["Tư tưởng xoá bỏ quan hệ sản xuất tư bản, xây dựng quan hệ sản xuất XHCN.", "Đập tan bộ máy nhà nước quan liêu, không đập tan toàn bộ bộ máy nhà nước tư sản nói chung.", "Tư tưởng đập tan nhà nước tư sản, thiết lập chuyên chính vô sản.", "Tư tưởng sự kết hợp đấu tranh giai cấp vô sản với phong trào đấu tranh của nông dân."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #286 · DOCX Q127", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 197, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Theo quan điểm của các nhà sáng lập chủ nghĩa xã hội khoa học, cách mạng vô sản là cuộc cách mạng của:", "opts": ["Giai cấp tư sản tiến bộ lãnh đạo, cùng với tầng lớp trí thức có tư tưởng tiến bộ, hoà bình.", "Giai cấp công nhân và nhân dân lao động dưới sự lãnh đạo của Đảng Cộng sản.", "Giai cấp vô sản, tầng lớp tri thức và nhân dân lao động trong xã hội tư bản.", "Liên minh giai cấp công nhân – nông dân với các tầng lớp lao động trong xã hội tư bản."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #109 · DOCX Q187", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 198, "chapter": "Ch.1 · Nhập môn CNXHKH", "q": "Tác phẩm nào của Ph.Ăngghen đã luận chứng sự phát triển của chủ nghĩa xã hội từ không tưởng đến khoa học?", "opts": ["Gia đình thánh.", "Hệ tư tưởng Đức.", "Chống Đuyrinh.", "Tuyên ngôn Đảng Cộng sản."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #99 · DOCX Q213", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 199, "chapter": "Ch.1 · Nhập môn CNXHKH", "q": "Quan điểm nào sau đây là sự vận dụng sáng tạo nguyên lý cơ bản của chủ nghĩa xã hội khoa học của Lênin?", "opts": ["Cách mạng giải phóng dân tộc bản thân nó được giải quyết trong cách mạng vô sản.", "Cách mạng vô sản có thể nổ ra và thắng lợi một số nước, nơi CNTB chưa phải phát triển nhất.", "Cách mạng giải phóng dân tộc có khản năng nổ ra và giành thắng lợi trước cách mạng vô sản.", "Cách mạng giải phóng dân tộc phụ thuộc vào cách mạng vô sản ở chính quốc."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #68 · DOCX Q158", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 200, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Luận điểm nào sau đây không phải do V.I.Lênin viết bàn về những nguyên lý của chủ nghĩa xã hội khoa học trong thời kỳ mới?", "opts": ["Về chuyên chính vô sản; Thời kỳ quá độ chính trị từ CNTB lên CNCS.", "Về chế độ dân chủ: không có dân chủ thuần tuý hay dân chủ nói chung.", "Về thời kỳ quá độ chính trị từ các nước không qua giai đoạn tư bản tiến lên CNXH.", "Về cải cách hành chính bộ máy nhà nước và cương lĩnh xây dựng CNXH ở Nga."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #239 · DOCX Q132", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 201, "chapter": "Ch.1 · Nhập môn CNXHKH", "q": "“Thời đoạn Xtalin” trực tiếp vận dụng và phát triển chủ nghĩa xã hội khoa học là:", "opts": ["Từ năm 1917 đến 1920.", "Từ năm 1920 đến 1924.", "Từ năm 1945 đến 1953.", "Từ năm 1924 đến 1953."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #60 · DOCX Q56", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 202, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Giai cấp công nhân Việt Nam ra đời vào thời gian nào? Chọn đáp án đúng nhất.", "opts": ["Trước giai cấp tư sản Pháp vào đầu thế kỷ XIX.", "Trước giai cấp tư sản Việt Nam vào đầu thế kỷ XX.", "Trước giai cấp tư sản Pháp vào đầu thế kỷ XX.", "Trước giai cấp tư sản Việt Nam vào đầu thế kỷ XXI."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #169 · DOCX Q219", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 203, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Hội nghị đại biểu các Đảng Cộng sản và công nhân quốc tế họp tại Matxcova (11-1957) đã tổng kết thông qua mấy qui luật chung của công cuộc cải tạo và xây dựng CNXH?", "opts": ["6 qui luật chung.", "7 qui luật chung.", "8 qui luật chung.", "9 qui luật chung."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #88 · DOCX Q6", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 204, "chapter": "Ch.1 · Nhập môn CNXHKH", "q": "Nhiệm vụ vô cùng quan trọng của chủ nghĩa xã hội khoa học là:", "opts": ["Chống CNTB, bảo vệ CNXH.", "Phê phán đấu tranh bác bỏ tư tưởng chống cộng, chống CNXH, bảo vệ thành quả cách mạng XHCN.", "Phê phán, bác bỏ tư tưởng chống chủ nghĩa đế quốc, bảo vệ thành quả cách mạng tư sản.", "Chống CNTB, chống chế độ Phong kiến, bảo vệ thành quả cách mạng XHCN."], "answer": 1, "status": "resolved_textbook", "tags": ["disputed"], "source": "Excel #189 · DOCX Q84", "excel_ans": 1, "docx_ans": 2, "note": "Lệch giữa 2 file: Excel (xanh) chọn [B]; DOCX (đậm) chọn sai hoàn toàn [C] (“bảo vệ thành quả cách mạng tư sản”). Giáo trình ghi nguyên văn trùng khớp với [B]."}, {"id": 205, "chapter": "Ch.2 · Giai cấp công nhân", "q": "C.Mác và Ph.Ăngghen đã sử dụng thuật ngữ nào sau đây để chỉ về giai cấp công nhân?Chọn đáp án KHÔNG đúng. C.Mác và Ph.Ăngghen để chỉ về giai cấp công nhân đã dùng thuật ngữ:", "opts": ["Giai cấp vô sản.", "Giai cấp vô sản hiện đại.", "Giai cấp công nhân đại công nghiệp.", "Tầng lớp công nhân."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #251 · DOCX Q31", "excel_ans": null, "docx_ans": null, "note": "Câu hỏi trong ngân hàng bị ghép đôi với dòng “Chọn đáp án KHÔNG đúng...”. Cả Excel (xanh) và DOCX (đậm+vàng) đều chọn “Tầng lớp công nhân.” (không phải thuật ngữ Mác – Ăngghen dùng)."}, {"id": 206, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Con đẻ của nền đại công nghiệp tư bản chủ nghĩa là:", "opts": ["Giai cấp công nhân.", "Giai cấp vô sản.", "Giai cấp vô sản hiện đại.", "Giai cấp vô sản bần cùng."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #52 · DOCX Q48", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 207, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Giai cấp công nhân được các nhà kinh điển xác định trên phương diện cơ bản nào?", "opts": ["Kinh tế – xã hội và chính trị – ngoại giao.", "Kinh tế – xã hội và chính trị – xã hội.", "Kinh tế – văn hoá và chính trị – xã hội.", "Kinh tế – ngoại giao và chính trị – quân sự."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #198 · DOCX Q9", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 208, "chapter": "Ch.7 · Gia đình", "q": "Chọn đáp án KHÔNG đúng. Chức năng cơ bản của gia đình:", "opts": ["Tái sản xuất ra con người và nuôi dưỡng, giáo dục con người.", "Kinh tế và tổ chức tiêu dùng.", "Thoả mãn nhu cầu tâm sinh lý, duy trì tình cảm gia đình.", "Giúp tổ chức xã hội được tốt hơn."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #195 · DOCX Q120", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 209, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Mâu thuẫn thể hiện tính chất đối kháng không thể điều hoà giữa giai cấp công nhân và giai cấp tư sản:", "opts": ["Mâu thuẫn về lợi ích kinh tế.", "Mâu thuẫn về lợi ích chính trị.", "Mâu thuẫn về chế độ tư hữu về tư liệu sản xuất.", "Mâu thuẫn giữa lực lượng sản xuất xã hội hoá ngày càng rộng lớn với quan hệ sản xuất TBCN."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #142 · DOCX Q203", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 210, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Sự phát triển của giai cấp công nhân được qui định bởi:", "opts": ["Sự phát triển của giai cấp tư sản công nghiệp.", "Sự phát triển của giai cấp vô sản đại công nghiệp.", "Sự phát triển của phong trào công nhân quốc tế.", "Sự phát triển của chủ nghĩa đế quốc."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #254 · DOCX Q141", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 211, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Chọn phương án đúng nhất theo Mác và Ăngghen đặc điểm nổi bật của giai cấp công nhân (giai cấp vô sản) là:", "opts": ["Giai cấp bị áp bức bóc lột nặng nề.", "Giai cấp lao động bằng phương thức công nghiệp với đặc trưng công cụ lao động là máy móc.", "Giai cấp có phương thức sản xuất hiện đại.", "Giai cấp có lý luận, lập trường vô sản."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #20 · DOCX Q62", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 212, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Theo Mác và Ăngghen giai cấp công nhân đại biểu cho, chọn phương án đúng nhất:", "opts": ["Phương thức sản xuất hiện đại.", "Ý chí đấu tranh của giai cấp vô sản.", "Lực lượng, phương thức sản xuất tiên tiến, quyết định sự tồn tại và phát triển của xã hội hiện đại.", "Tinh thần cách mạng triệt để."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #14 · DOCX Q235", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 213, "chapter": "Ch.1 · Nhập môn CNXHKH", "q": "Mục tiêu cách mạng mà Đảng và nhân dân ta đang ra sức phấn đầu xây dựng là:", "opts": ["Chủ nghĩa quốc tế.", "Chủ nghĩa xã hội.", "Chủ nghĩa tư bản.", "Chủ nghĩa vô sản."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #103 · DOCX Q94", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 214, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Phát kiến vĩ đại của Mác và Ăngghen cho tiền đề lý luận chủ nghĩa xã hội khoa học là:", "opts": ["Chủ nghĩa duy vật lịch sử; Học thuyết giá trị thặng dư.", "Chủ nghĩa duy vật lịch sử; Học thuyết về sứ mệnh lịch sử toàn thế giới của giai cấp Công nhân.", "Chủ nghĩa duy vật lịch sử; Học thuyết giá trị thặng dư; Học thuyết về sứ mệnh lịch sử toàn thế giới của giai cấp Công nhân.", "Chủ nghĩa duy vật lịch sử; Học thuyết các hình thái kinh tế xã hội; Học thuyết về sứ mệnh lịch sử toàn thế giới của giai cấp Công nhân."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #182 · DOCX Q161", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 215, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Nội dung nào là đặc trưng cơ bản về chính trị của chủ nghĩa xã hội ở nước ta?", "opts": ["Là một xã hôi dân giàu, nước mạnh, dân chủ, công bằng, văn minh.", "Có nền văn hóa tiên tiến, đậm đà bản sắc dân tộc.", "Con người được giải phóng khỏi áp bức, bất công.", "Do dân lao động làm chủ."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #40 · DOCX Q59", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 216, "chapter": "Ch.1 · Nhập môn CNXHKH", "q": "Điền vào chổ trống. “Bên cạnh những dấu vết của xã hội cũ, xuất hiện những yếu tố của xã hội mới, do vậy tất yếu sẽ diễn ra sự tồn tại […] giữa những giai cấp, tầng lớp cũ và mới”.", "opts": ["Song song.", "Đan xen.", "Kết hợp.", "Thay thế."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #76 · DOCX Q248", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 217, "chapter": "Ch.1 · Nhập môn CNXHKH", "q": "Chủ nghĩa xã hội mà nước ta đang xây dựng là một xã hội phát triển:", "opts": ["Ưu việt hơn các xã hội trước.", "Lợi thế hơn các xã hội trước.", "Nhanh chóng.", "Tự do."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #220 · DOCX Q240", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 218, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Một trong những đặc trưng cơ bản của chủ nghĩa xã hội ở Việt Nam là:", "opts": ["Có nền văn hóa tiến bộ, đậm đà bản sắc dân tộc.", "Có nền văn hóa hiện đại.", "Có di sản văn hóa vật thể và phi vật thể.", "Có nguồn lao động dồn dào."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #135 · DOCX Q117", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 219, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Sự kiện nào đánh dấu chủ nghĩa xã hội khoa học từ lý luận thành thực tiễn?", "opts": ["Nhà nước Xô viết, năm 1917.", "Cách mạng Tháng 10 Nga, năm 1917.", "Cách mạng vô sản Pháp.", "Nhà nước Công xã Pari."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #120 · DOCX Q43", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 220, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Nguyên nhân nào lí giải cho việc nước ta đi lên chủ nghĩa xã hội bỏ qua chế độ tư bản chủ nghĩa là hoàn toàn đúng đắn?", "opts": ["Đi lên chủ nghĩa xã hội xóa bỏ áp bức, bóc lột.", "Đi lên chủ nghĩa xã hội la nhu cầu của nhiều nước trên thế giới.", "Tư bản chủ nghĩa là một chế độ còn duy trì tình trạng bóc lột.", "Chủ nghĩa xã hội là chế độ xã hội tốt đẹp và công bằng."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #33 · DOCX Q103", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 221, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Nền dân chủ xã hội chủ nghĩa là nền dân chủ:", "opts": ["Của tất cả mọi người trong xã hội.", "Của những người lãnh đạo.", "Của nhân dân lao động.", "Của giai cấp công nhân."], "answer": 2, "status": "verified_both", "tags": ["form"], "source": "Excel #125 · DOCX Q177", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 222, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Các nhà sáng lập chủ nghĩa xã hội khoa học đã thừa nhận chủ nghĩa cộng sản ra đời dựa trên vai trò to lớn của:", "opts": ["C.Mác và Ph.Ăngghen.", "C.Mác, Ph.Ăngghen và V.I.Lênin.", "Chủ nghĩa tư bản.", "V.I.Lênin và cách mạng tháng 10/1917 – Nga."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #161 · DOCX Q178", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 223, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Dân chủ xã hội chủ nghĩa là nền dân chủ:", "opts": ["Tuyệt đối nhất.", "Hoàn bị nhất.", "Rộng rãi nhất và triệt để nhất.", "Phổ biến nhất trong lịch sử."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #266 · DOCX Q154", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 224, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Một trong những nội dung của dân chủ trong lĩnh vực chính trị được thể hiện ở:", "opts": ["Quyền bình đẳng nam nữ.", "Quyền tham gia quản lí nhà nước và xã hội.", "Quyền tự do kinh doanh.", "Quyền tự do lựa chọn nơi ở và làm việc."], "answer": 1, "status": "verified_both", "tags": ["form"], "source": "Excel #29 · DOCX Q99", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 225, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Giai cấp công nhân hiện nay và giai cấp công nhân truyền thống ở thế kỷ XIX:", "opts": ["Hoàn toàn tương đồng về bản chất và hình thức biểu hiện.", "Vừa có điểm tương đồng vừa có điểm khác biệt.", "Hoàn toàn khác biệt về bản chất và hình thức biểu hiện.", "Tương đồng về bản chất, khác biệt về hình thức."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #274 · DOCX Q14", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 226, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Quyền nào sau đây là một trong những nội dung của dân chủ trong lĩnh vực chính trị ?", "opts": ["Quyền sáng tác văn học.", "Quyền tự do báo chí.", "Quyền lao động.", "Quyền bình đẳng nam nữ."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #171 · DOCX Q171", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 227, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Chế độ dân chủ XHCN ở Việt Nam được xác lập từ thời điểm nào?", "opts": ["Sau Cách mạng tháng Tám năm 1945.", "Sau Cách mạng tháng Tư năm 1975.", "Từ năm 1976, khi đổi tên nước thành Cộng hoà xã hội chủ nghĩa Việt Nam.", "Từ Đại hội VI của Đảng năm 1986."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #140 · DOCX Q2", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 228, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Quyền nào thể hiện dân chủ trong lĩnh vực văn hóa?", "opts": ["Quyền được đảm bảo về mặt tinh thần khi không còn khả năng lao động.", "Quyền tham gia thảo luận các vấn đề chung của cả nước.", "Quyền được thông tin, tự do ngôn luận, tự do báo chí.", "Quyền được hưởng lợi ích từ sáng tạo nghệ thuật của mình."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #184 · DOCX Q144", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 229, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Nước ta quá độ lên chủ nghĩa xã hội theo hình thức nào dưới đây?", "opts": ["Quá độ trực tiếp.", "Quá độ gián tiếp.", "Quá độ nhảy vọt.", "Quá độ vừa gián tiếp vừa có bước nhảy vọt."], "answer": 1, "status": "verified_both", "tags": ["form"], "source": "Excel #50 · DOCX Q4", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 230, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Đặc điểm nổi bật và bao trùm của thời quá độ lên chủ nghĩa xã hội ở nước ta là:", "opts": ["Xã hội dân giàu, nước mạnh, dân chủ, văn minh.", "Sự tồn tại đan xen và đáu tranh lẫn nhau giữa những yếu tố của xã hội mới và những tàn dư của xã hội cũ.", "Các dân tộc trong nước bình đẳng, đoàn kết.", "Nền kinh tế phát triển với trình độ cao."], "answer": 1, "status": "verified_both", "tags": ["form"], "source": "Excel #143 · DOCX Q57", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 231, "chapter": "Ch.5 · Cơ cấu XH – Giai cấp", "q": "Đời sống của nhân dân giữa những vùng, miền của đất nước còn có sự chênh lệch là đặc điểm của thời kì quá độ trong lĩnh vực nào?", "opts": ["Chính trị.", "Kinh tế.", "Tư tưởng và văn hóa.", "Xã hội."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #183 · DOCX Q135", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 232, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Trên lĩnh vực tư tưởng và văn hóa, thời kì quá độ ở nước ta có đặc điểm gì?", "opts": ["Nền văn háo tiến bộ, đậm đà bản sắc dân tộc.", "Quá trình hội nhập với văn hóa thế giới diên ra mạnh mẽ.", "Còn tồn tại nhiều loại, nhiều khuynh hướng tư tưởng, văn hóa khác nhau.", "Các giá trị văn hóa truyền thống được giữ gìn, phát huy."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #170 · DOCX Q232", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 233, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Quá độ từ xã hội tiền tư bản lên chủ nghĩa xã hội, bỏ qua giai đoạn phát triển tư bản chủ nghĩa là quá độ:", "opts": ["Gián tiếp.", "Nhảy vọt.", "Đứt quãng.", "Không cơ bản."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #67 · DOCX Q147", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 234, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Nhà nước xuất hiện từ khi:", "opts": ["Con người xuất hiện.", "Xuất hiện chế độ cộng sản nguyên thủy.", "Mâu thuẫn giai cấp không thể điều hòa được.", "Phân hóa lao động."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #32 · DOCX Q19", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 235, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Chọn đáp án KHÔNG đúng. Ở các nước quá độ lên CNXH với xuất phát điểm thấp, cơ cấu kinh tế biến đổi:", "opts": ["Từ nông nghiệp, công nghiệp sơ khai sang tăng tỉ trọng công nghiệp và dịch vụ, giảm tỉ trọng nông nghiệp.", "Từ cơ cấu vùng lãnh thổ chưa định hình sang hình thành các vùng, các trung tâm kinh tế lớn.", "Từ cơ cấu lực lượng sản xuất hiện đại nhưng không cân đối sang phát triển lực lượng sản xuất với trình độ công nghệ cao.", "Từ phương thức sản xuất thấp kém lạc hậu sang phương thức sản xuất hiện đại, tiên tiến hơn."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #147 · DOCX Q193", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 236, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Chức năng cơ bản của Nhà nước pháp quyền xã hội chủ nghĩa Việt Nam là:", "opts": ["Trấn áp các lực lượng phá hoại.", "Tổ chức và xây dựng.", "Giữ gìn chế độ xã hội.", "Giữ gìn trật tự xã hội, bảo vệ Tổ quốc."], "answer": 1, "status": "resolved_textbook", "tags": ["form", "disputed"], "source": "Excel #158 · DOCX Q51", "excel_ans": 1, "docx_ans": 3, "note": "Lệch giữa 2 file: Excel (xanh) chọn [B] “Tổ chức và xây dựng.”; DOCX (đậm) chọn [D] “Giữ gìn trật tự xã hội, bảo vệ Tổ quốc.”. Giáo trình xác nhận chức năng chủ yếu, then chốt của nhà nước XHCN là tổ chức, xây dựng — và ở bài Form thật (Câu 23), [B] được chấm đúng."}, {"id": 237, "chapter": "Ch.3 · CNXH & Thời kỳ quá độ", "q": "Theo quan điểm của Ph.Ăngghen, trong giai đoạn đầu của xã hội cộng sản – chủ nghĩa xã hội:", "opts": ["Phải làm cho lực lượng sản xuất tăng lên ngay lập tức đến mức cần thiết để xây dựng nền kinh tế công hữu.", "Phải làm cho lực lượng sản xuất tăng nhanh lập tức đến mức cần thiết để xây dựng nền kinh tế công hữu.", "Có thể làm cho lực lượng sản xuất hiện có tăng lên ngay lập tức đến mức cần thiết để xây dựng nền kinh tế công hữu.", "Không thể được cũng y như không thể làm cho lực lượng sản xuất hiện có tăng lên ngay lập tức đến mức cần thiết để xây dựng nền kinh tế công hữu."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #225 · DOCX Q110", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 238, "chapter": "Ch.7 · Gia đình", "q": "Nội dung nào là một trong những mục tiêu của chính sách dân số nước ta?", "opts": ["Tuyên truyền, giáo dục biện pháp kế hoạch hóa gia đình.", "Tổ chức tốt bộ máy làm công tác dân số.", "Nâng cao chất lượng dân số.", "Phát triển nguồn nhân lực."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #107 · DOCX Q32", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 239, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Chủ nghĩa Mác – Lênin nhấn mạnh: chừng nào con người và xã hội loài người còn tồn tại, văn minh nhân loại chưa bị diệt vong thì chừng đó dân chủ vẫn còn tồn tại với tư cách là:", "opts": ["Một giá trị văn minh trường tồn.", "Một giá trị văn hoá chung.", "Một giá trị nhân loại chung.", "Một giá trị nhân loại trường tồn."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #86 · DOCX Q70", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 240, "chapter": "Ch.7 · Gia đình", "q": "Hành vi, việc làm nào sau đây vi phạm chính sách dân số của Đảng và Nhà nước?", "opts": ["Tuyên truyền, phổ biến biện pháp kế hoạch hóa gia đình.", "Cung cấp các phương tiện tránh thai.", "Cung cấp các dịch vụ dân số.", "Lựa chọn giới tính thai nhi dưới mọi hình thức."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #92 · DOCX Q179", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 241, "chapter": "Ch.7 · Gia đình", "q": "Chất lượng dân số được đánh giá bằng yếu tố nào?", "opts": ["Tinh thần, niêm tin, mức sống.", "Tinh thần, trí tuệ, di truyền.", "Thể chất, tinh thần, nghề nghiệp.", "Thể chất, trí tuệ, tinh thần."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #8 · DOCX Q118", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 242, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Chọn đáp án đúng nhất, giai cấp công nhân chỉ có thể giải phóng mình thông qua việc:", "opts": ["Thực hiện cách mạng bạo lực.", "Thực hiện đấu tranh bạo lực giai cấp.", "Đồng thời giải phóng các giai cấp bị áp bức bóc lột khác, giải phóng xã hội, giải phóng con người.", "Giải phóng giai cấp nông dân, giai cấp vô sản bần cùng thông qua hình thức bạo lực giành chính quyền."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #209 · DOCX Q16", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 243, "chapter": "Ch.7 · Gia đình", "q": "Mục tiêu phân bố dân cư hợp lí của chính sách dân số nước ta để:", "opts": ["Giảm sự chênh lệch lao động giữa các vùng.", "Khai thác tiềm năng và phát huy thế mạnh của từng vùng, miền.", "Hạn chế tập trung đông dân cư vào đô thị lớn.", "Giảm lao động thừa ở thành thị."], "answer": 1, "status": "verified_both", "tags": [], "source": "Excel #77 · DOCX Q226", "excel_ans": 1, "docx_ans": 1, "note": ""}, {"id": 244, "chapter": "Ch.6 · Dân tộc & Tôn giáo", "q": "Chọn đáp án KHÔNG đúng. Dân tộc Việt Nam hiện nay có đặc điểm nổi bật:", "opts": ["Các dân tộc ở Việt Nam có trình độ phát triển không đều.", "Các dân tộc Việt Nam có truyền thống đoàn kết gắn bó lâu đời trong cộng đồng dân tộc – quốc gia thống nhất.", "Các dân tộc cư trú theo từng vùng lãnh thổ riêng biệt, dân tộc thiểu số sống chủ yếu ở vùng đồi núi.", "Mỗi dân tộc có bản sắc văn hoá riêng, góp phần tạo nên sự phong phú đa dạng của nền văn hoá Việt Nam thống nhất."], "answer": 2, "status": "verified_both", "tags": [], "source": "Excel #85 · DOCX Q247", "excel_ans": 2, "docx_ans": 2, "note": ""}, {"id": 245, "chapter": "Ch.7 · Gia đình", "q": "Quan niệm dân gian nào ảnh hưởng xấu đến chính sách dân số của Nhà nước?", "opts": ["Cơn hơn cha là nhà có phước.", "Một giọt máu đào hơn ao nước lã.", "Cha mẹ sinh con trời sinh tính.", "Đông con hơn nhiều của."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #179 · DOCX Q196", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 246, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Theo Ph.Ăngghen, với tư cách là một hình thái nhà nước, một chế độ chính trị thì trong lịch sử nhân loại, cho đến nay có mấy chế độ dân chủ ra đời?", "opts": ["2 (dân chủ tư sản; dân chủ XHCN).", "3 (dân chủ nguyên thuỷ; dân chủ tư sản; dân chủ XHCN).", "4 (dân chủ nguyên thuỷ; dân chủ chủ nô; dân chủ tư sản; dân chủ XHCN).", "3 (dân chủ chủ nô; dân chủ tư sản; dân chủ XHCN)."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #276 · DOCX Q136", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 247, "chapter": "Ch.5 · Cơ cấu XH – Giai cấp", "q": "Biện pháp nào sau đây là thực hiện chính sách giải quyết việc làm?", "opts": ["Mở rộng các hình tức trợ giúp người nghèo.", "Mở rộng hệ thống trường lớp.", "Bồi dưỡng đội ngũ cán bộ quản lí.", "Nâng cao trình độ người lao động."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #273 · DOCX Q3", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 248, "chapter": "Ch.2 · Giai cấp công nhân", "q": "Nội dung sứ mệnh lịch sử của giai cấp công nhân được thể hiện trong lĩnh vực:", "opts": ["Kinh tế, chính trị, xã hội, văn hoá, tư tưởng.", "Kinh tế, quân sự, chính trị, văn hoá, xã hội.", "Xã hội, quân sự, chính trị, ngoại giao, kinh tế.", "Ngoại giao, chính trị, xã hội, văn hoá, kinh tế."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #211 · DOCX Q15", "excel_ans": 0, "docx_ans": 0, "note": ""}, {"id": 249, "chapter": "Ch.5 · Cơ cấu XH – Giai cấp", "q": "Chọn đáp án KHÔNG đúng. Phân loại cơ cấu xã hội:", "opts": ["Cơ cấu xã hội – dân cư, dân tộc, tôn giáo.", "Cơ cấu xã hội – nghề nghiệp.", "Cơ cấu xã hội – giai cấp.", "Cơ cấu xã hội – lao động."], "answer": 3, "status": "verified_both", "tags": [], "source": "Excel #288 · DOCX Q112", "excel_ans": 3, "docx_ans": 3, "note": ""}, {"id": 250, "chapter": "Ch.4 · Dân chủ & Nhà nước", "q": "Căn cứ vào phạm vi tác động của quyền lực nhà nước, chức năng Nhà nước xã hội chủ nghĩa được chia thành:", "opts": ["Chức năng đối nội, chức năng đối ngoại.", "Chức năng kinh tế, chức năng chính trị.", "Chức năng giai cấp, chức năng xã hội.", "Chức năng đối nội, chức năng chính trị."], "answer": 0, "status": "verified_both", "tags": [], "source": "Excel #84 · DOCX Q159", "excel_ans": 0, "docx_ans": 0, "note": ""}];
+
+    const LETTERS = ["A", "B", "C", "D"];
+    const STORE_KEY = "cnxhkh_quiz_250_v2";
+
+    const STATUS_LABEL = {
+      verified_both: ["Khớp 2 file", "tint-success text-[var(--success)]"],
+      form_verified: ["Khớp 2 file + Form", "tint-success text-[var(--success)]"],
+      corrected_by_form: ["Hiệu chỉnh Form", "tint-warning text-[var(--foreground)]"],
+      resolved_textbook: ["Chốt theo GT", "tint-primary text-[var(--primary)]"],
+      only_excel: ["Excel (DOCX sót)", "tint-primary text-[var(--primary)]"],
+      flagged_note: ["Cần lưu ý", "tint-warning text-[var(--foreground)]"]
+    };
+
+    let state = {
+      mode: "practice",
+      chapter: "all",
+      range: "all",
+      tag: "all",
+      shuffleOpt: true,
+      order: QUESTIONS.map(q => q.id),
+      currentIdx: 0,
+      answers: {},
+      examAnswers: {},
+      examSubmitted: false,
+      examSubsetIds: null,
+      examStartedAt: null,
+      bookmarks: {},
+      optOrders: {}
+    };
+
+    let timerHandle = null;
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+      if (saved && typeof saved === "object") {
+        state.answers = saved.answers || {};
+        state.bookmarks = saved.bookmarks || {};
+        if (typeof saved.shuffleOpt === "boolean") state.shuffleOpt = saved.shuffleOpt;
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({
+          answers: state.answers,
+          bookmarks: state.bookmarks,
+          shuffleOpt: state.shuffleOpt
+        }));
+      } catch (e) {}
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function getById(id) {
+      return QUESTIONS.find(q => q.id === id);
+    }
+
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function getOptOrder(q) {
+      if (!state.shuffleOpt) return [0, 1, 2, 3];
+      if (!state.optOrders[q.id]) {
+        state.optOrders[q.id] = shuffleArr([0, 1, 2, 3]);
+      }
+      return state.optOrders[q.id];
+    }
+
+    function getFilteredList() {
+      if (state.mode === "exam" && state.examSubsetIds) {
+        return state.examSubsetIds.map(getById).filter(Boolean);
+      }
+      let lo = 1, hi = 250;
+      if (state.range !== "all") {
+        [lo, hi] = state.range.split("-").map(Number);
+      }
+      return state.order.map(getById).filter(q => {
+        if (!q) return false;
+        if (q.id < lo || q.id > hi) return false;
+        if (state.chapter !== "all" && q.chapter !== state.chapter) return false;
+        if (state.tag === "disputed" && !q.tags.includes("disputed")) return false;
+        if (state.tag === "form" && !q.tags.includes("form")) return false;
+        if (state.tag === "form_fix" && !q.tags.includes("form_fix")) return false;
+        if (state.tag === "wrong") {
+          const a = state.answers[q.id];
+          if (a === undefined || a === q.answer) return false;
+        }
+        if (state.tag === "unanswered" && state.answers[q.id] !== undefined) return false;
+        if (state.tag === "bookmarked" && !state.bookmarks[q.id]) return false;
+        return true;
+      });
+    }
+
+    function populateChapters() {
+      const chapters = Array.from(new Set(QUESTIONS.map(q => q.chapter))).sort();
+      const sel = document.getElementById("sel-chapter");
+      sel.innerHTML = `<option value="all">Tất cả 7 chương (${QUESTIONS.length})</option>` +
+        chapters.map(c => {
+          const cnt = QUESTIONS.filter(q => q.chapter === c).length;
+          return `<option value="${escapeHtml(c)}">${escapeHtml(c)} (${cnt})</option>`;
+        }).join("");
+      sel.value = state.chapter;
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById("exam-timer");
+      if (!state.examStartedAt || state.examSubmitted || state.mode !== "exam") return;
+      const secs = Math.floor((Date.now() - state.examStartedAt) / 1000);
+      const mm = String(Math.floor(secs / 60)).padStart(2, "0");
+      const ss = String(secs % 60).padStart(2, "0");
+      el.textContent = `${mm}:${ss}`;
+    }
+
+    function startTimer() {
+      state.examStartedAt = Date.now();
+      if (timerHandle) clearInterval(timerHandle);
+      timerHandle = setInterval(updateTimerDisplay, 1000);
+      updateTimerDisplay();
+    }
+
+    function renderKPIs() {
+      const total = QUESTIONS.length;
+      const keys = Object.keys(state.answers);
+      let ok = 0, bad = 0;
+      keys.forEach(k => {
+        const q = getById(Number(k));
+        if (!q) return;
+        if (state.answers[k] === q.answer) ok++;
+        else bad++;
+      });
+      const bm = Object.keys(state.bookmarks).length;
+      document.getElementById("kpi-answered").textContent = `${keys.length} / ${total}`;
+      document.getElementById("kpi-accuracy").textContent = keys.length ? `${Math.round(ok / keys.length * 100)}%` : "—";
+      document.getElementById("kpi-wrong").textContent = `${bad}`;
+      document.getElementById("kpi-flagged").textContent = `${bm}`;
+    }
+
+    function renderTabs() {
+      document.querySelectorAll(".mode-tab").forEach(btn => {
+        const active = btn.dataset.mode === state.mode;
+        btn.className = "mode-tab text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg border whitespace-nowrap transition " +
+          (active
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
+            : "bg-transparent text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]");
+      });
+      document.getElementById("quiz-view").classList.toggle("hidden", state.mode === "reference");
+      document.getElementById("filter-section").classList.toggle("hidden", state.mode === "reference");
+      document.getElementById("reference-view").classList.toggle("hidden", state.mode !== "reference");
+      document.getElementById("exam-banner").classList.toggle("hidden", state.mode !== "exam");
+      if (state.mode !== "exam") {
+        document.getElementById("exam-result").classList.add("hidden");
+      }
+    }
+
+    function renderQuiz() {
+      const list = getFilteredList();
+      document.getElementById("filter-count-mobile").textContent = list.length;
+      document.getElementById("nav-total").textContent = list.length;
+
+      const card = document.getElementById("question-card");
+      const empty = document.getElementById("empty-state");
+      const navGrid = document.getElementById("nav-grid");
+
+      if (!list.length) {
+        card.classList.add("hidden");
+        empty.classList.remove("hidden");
+        navGrid.innerHTML = "";
+        document.getElementById("nav-progress").style.width = "0%";
+        return;
+      }
+
+      card.classList.remove("hidden");
+      empty.classList.add("hidden");
+
+      if (state.currentIdx >= list.length) state.currentIdx = list.length - 1;
+      if (state.currentIdx < 0) state.currentIdx = 0;
+
+      const q = list[state.currentIdx];
+      const isExam = state.mode === "exam";
+      const chosen = isExam ? state.examAnswers[q.id] : state.answers[q.id];
+      const showReveal = isExam ? state.examSubmitted : (chosen !== undefined);
+
+      if (isExam) {
+        const picked = list.filter(x => state.examAnswers[x.id] !== undefined).length;
+        document.getElementById("exam-status").textContent = state.examSubmitted
+          ? "Đã nộp — xem giải thích từng câu bên dưới"
+          : `Đã chọn ${picked} / ${list.length} câu`;
+        document.getElementById("btn-exam-submit").textContent = state.examSubmitted ? "Thi lại" : "Nộp bài";
+      }
+
+      document.getElementById("q-counter").textContent = `${state.currentIdx + 1} / ${list.length}`;
+      document.getElementById("q-stt").textContent = `STT ${q.id}`;
+      document.getElementById("q-chapter").textContent = q.chapter;
+
+      const badge = document.getElementById("q-badge");
+      if (q.status === "corrected_by_form") {
+        badge.textContent = "Hiệu chỉnh Form";
+        badge.className = "text-xs font-medium px-2 py-0.5 rounded-full border tint-warning text-[var(--foreground)]";
+      } else if (q.status === "resolved_textbook") {
+        badge.textContent = "Đã chốt theo GT";
+        badge.className = "text-xs font-medium px-2 py-0.5 rounded-full border tint-primary text-[var(--primary)]";
+      } else if (q.status === "flagged_note") {
+        badge.textContent = "Lưu ý dấu cam Excel";
+        badge.className = "text-xs font-medium px-2 py-0.5 rounded-full border tint-warning text-[var(--foreground)]";
+      } else if (q.status === "only_excel") {
+        badge.textContent = "DOCX sót đánh dấu";
+        badge.className = "text-xs font-medium px-2 py-0.5 rounded-full border tint-primary text-[var(--primary)]";
+      } else if (q.tags.includes("form")) {
+        badge.textContent = "Đề Form 30 câu";
+        badge.className = "text-xs font-medium px-2 py-0.5 rounded-full border tint-success text-[var(--success)]";
+      } else {
+        badge.className = "hidden";
+      }
+
+      const bmBtn = document.getElementById("btn-bookmark");
+      const isBm = !!state.bookmarks[q.id];
+      bmBtn.textContent = isBm ? "★ Đã đánh dấu" : "☆ Đánh dấu";
+      bmBtn.className = "text-xs px-2.5 py-1 rounded-lg border transition whitespace-nowrap " +
+        (isBm ? "tint-warning text-[var(--foreground)] font-medium" : "border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]");
+
+      document.getElementById("q-text").textContent = q.q;
+
+      const order = getOptOrder(q);
+      const optBox = document.getElementById("q-options");
+      optBox.innerHTML = "";
+      order.forEach((origIdx, dispIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isChosen = chosen === origIdx;
+        const isCorrect = origIdx === q.answer;
+        let cls = "opt-btn w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm flex items-start gap-2.5 transition ";
+        if (showReveal) {
+          if (isCorrect) cls += "tint-success text-[var(--foreground)] font-medium";
+          else if (isChosen && !isCorrect) cls += "tint-error text-[var(--foreground)]";
+          else cls += "border-[var(--border)] text-[var(--muted-foreground)] opacity-75";
+        } else if (isChosen) {
+          cls += "tint-primary text-[var(--foreground)] font-medium";
+        } else {
+          cls += "border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]";
+        }
+        btn.className = cls;
+        btn.disabled = isExam && state.examSubmitted;
+
+        const tagMark = showReveal
+          ? (isCorrect ? `<span class="ml-auto shrink-0 text-xs font-bold text-[var(--success)]">Đúng</span>`
+            : (isChosen ? `<span class="ml-auto shrink-0 text-xs font-bold text-[var(--error)]">Bạn chọn</span>` : ""))
+          : (isChosen ? `<span class="ml-auto shrink-0 text-xs font-bold text-[var(--primary)]">Đã chọn</span>` : "");
+
+        btn.innerHTML = `
+          <span class="shrink-0 w-6 h-6 rounded-md border border-[var(--border)] bg-[var(--card)] flex items-center justify-center text-xs font-bold">${LETTERS[dispIdx]}</span>
+          <span class="leading-relaxed pt-0.5 min-w-0">${escapeHtml(q.opts[origIdx])}</span>
+          ${tagMark}
+        `;
+        btn.addEventListener("click", () => handleAnswer(q, origIdx));
+        optBox.appendChild(btn);
+      });
+
+      const fb = document.getElementById("q-feedback");
+      if (showReveal) {
+        fb.classList.remove("hidden");
+        const correctDisp = order.indexOf(q.answer);
+        const ok = chosen === q.answer;
+        if (chosen === undefined) {
+          fb.className = "rounded-xl border p-3.5 sm:p-4 space-y-1 text-xs sm:text-sm tint-warning";
+          document.getElementById("fb-title").innerHTML = `<span class="text-[var(--foreground)]">Chưa chọn — Đáp án đúng là ${LETTERS[correctDisp]}</span>`;
+        } else if (ok) {
+          fb.className = "rounded-xl border p-3.5 sm:p-4 space-y-1 text-xs sm:text-sm tint-success";
+          document.getElementById("fb-title").innerHTML = `<span class="text-[var(--success)]">✓ Chính xác! Đáp án ${LETTERS[correctDisp]}</span>`;
+        } else {
+          fb.className = "rounded-xl border p-3.5 sm:p-4 space-y-1 text-xs sm:text-sm tint-error";
+          document.getElementById("fb-title").innerHTML = `<span class="text-[var(--error)]">✗ Chưa đúng — Đáp án đúng là ${LETTERS[correctDisp]}</span>`;
+        }
+        document.getElementById("fb-source").textContent = q.source;
+
+        const noteEl = document.getElementById("fb-note");
+        if (q.note) {
+          noteEl.classList.remove("hidden");
+          noteEl.textContent = q.note;
+        } else {
+          noteEl.classList.add("hidden");
+        }
+
+        const cmpEl = document.getElementById("fb-compare");
+        const hasDiff = (q.excel_ans !== q.docx_ans) || q.status === "corrected_by_form";
+        if (hasDiff) {
+          cmpEl.classList.remove("hidden");
+          const ex = q.excel_ans !== null ? q.opts[q.excel_ans] : "(không có)";
+          const dx = q.docx_ans !== null ? q.opts[q.docx_ans] : "(bỏ trống)";
+          cmpEl.innerHTML = `<strong>Đối chiếu 2 file:</strong> Excel → <em>${escapeHtml(ex)}</em> · DOCX → <em>${escapeHtml(dx)}</em>`;
+        } else {
+          cmpEl.classList.add("hidden");
+        }
+      } else {
+        fb.classList.add("hidden");
+      }
+
+      document.getElementById("btn-prev").disabled = state.currentIdx === 0;
+      document.getElementById("btn-next").disabled = state.currentIdx >= list.length - 1;
+
+      const ansMap = isExam ? state.examAnswers : state.answers;
+      const doneCount = list.filter(x => ansMap[x.id] !== undefined).length;
+      document.getElementById("nav-progress").style.width = `${Math.round(doneCount / list.length * 100)}%`;
+
+      navGrid.innerHTML = "";
+      list.forEach((item, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        const a = ansMap[item.id];
+        let cls = "h-8 rounded-md text-xs font-medium tabular-nums border transition relative ";
+        if (i === state.currentIdx) cls += "ring-2 ring-[var(--primary)] ";
+        if (isExam && !state.examSubmitted) {
+          cls += (a !== undefined)
+            ? "tint-primary text-[var(--primary)] font-bold"
+            : "border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]";
+        } else if (a !== undefined) {
+          cls += (a === item.answer)
+            ? "tint-success text-[var(--success)] font-bold"
+            : "tint-error text-[var(--error)] font-bold";
+        } else {
+          cls += "border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]";
+        }
+        b.className = cls;
+        b.textContent = item.id;
+        b.title = `STT ${item.id} (${item.chapter})`;
+        if (state.bookmarks[item.id]) {
+          b.innerHTML = `${item.id}<span class="absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-[var(--warning)]"></span>`;
+        } else if (item.tags.includes("disputed")) {
+          b.innerHTML = `${item.id}<span class="absolute bottom-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-[var(--primary)]"></span>`;
+        }
+        b.addEventListener("click", () => { state.currentIdx = i; renderQuiz(); });
+        navGrid.appendChild(b);
+      });
+    }
+
+    function handleAnswer(q, origIdx) {
+      if (state.mode === "exam") {
+        if (state.examSubmitted) return;
+        state.examAnswers[q.id] = origIdx;
+        renderQuiz();
+      } else {
+        state.answers[q.id] = origIdx;
+        saveState();
+        renderKPIs();
+        renderQuiz();
+      }
+    }
+
+    function submitExam() {
+      const list = getFilteredList();
+      if (state.examSubmitted) {
+        state.examAnswers = {};
+        state.examSubmitted = false;
+        state.currentIdx = 0;
+        document.getElementById("exam-result").classList.add("hidden");
+        startTimer();
+        renderQuiz();
+        return;
+      }
+      state.examSubmitted = true;
+      if (timerHandle) clearInterval(timerHandle);
+      let correct = 0;
+      const byChap = {};
+      list.forEach(q => {
+        if (!byChap[q.chapter]) byChap[q.chapter] = { ok: 0, total: 0 };
+        byChap[q.chapter].total++;
+        const a = state.examAnswers[q.id];
+        if (a !== undefined) state.answers[q.id] = a;
+        if (a === q.answer) {
+          correct++;
+          byChap[q.chapter].ok++;
+        }
+      });
+      saveState();
+      renderKPIs();
+
+      const score10 = list.length ? (correct / list.length * 10).toFixed(2) : "0.00";
+      const box = document.getElementById("exam-result");
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <div class="text-xs text-[var(--muted-foreground)]">Kết quả thi thử · Thời gian: ${document.getElementById("exam-timer").textContent}</div>
+            <div class="text-xl font-bold tabular-nums text-[var(--foreground)]">${correct} / ${list.length} câu đúng · <span class="text-[var(--primary)]">${score10} / 10 điểm</span></div>
+          </div>
+          <button id="btn-review-wrong" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--secondary)]">Ôn lại câu sai</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+          ${Object.entries(byChap).sort().map(([chap, s]) => {
+            const pct = Math.round(s.ok / s.total * 100);
+            return `<div class="rounded-lg bg-[var(--secondary)] px-3 py-2 flex items-center justify-between gap-2">
+              <span class="truncate text-[var(--foreground)]">${escapeHtml(chap)}</span>
+              <span class="font-bold tabular-nums ${pct >= 80 ? 'text-[var(--success)]' : pct >= 50 ? 'text-[var(--warning)]' : 'text-[var(--error)]'}">${s.ok}/${s.total} (${pct}%)</span>
+            </div>`;
+          }).join("")}
+        </div>
+      `;
+      document.getElementById("btn-review-wrong").addEventListener("click", () => {
+        state.mode = "practice";
+        state.examSubsetIds = null;
+        state.range = "all";
+        state.chapter = "all";
+        state.tag = "wrong";
+        document.getElementById("sel-range").value = "all";
+        document.getElementById("sel-chapter").value = "all";
+        document.getElementById("sel-tag").value = "wrong";
+        state.currentIdx = 0;
+        renderTabs();
+        renderQuiz();
+      });
+      renderQuiz();
+    }
+
+    function renderReference() {
+      const kw = (document.getElementById("ref-search").value || "").trim().toLowerCase();
+      const rf = document.getElementById("ref-filter").value;
+      const rows = QUESTIONS.filter(q => {
+        if (rf === "disputed" && !q.tags.includes("disputed")) return false;
+        if (rf === "form" && !q.tags.includes("form")) return false;
+        if (!kw) return true;
+        return String(q.id) === kw ||
+          q.q.toLowerCase().includes(kw) ||
+          q.opts[q.answer].toLowerCase().includes(kw) ||
+          q.chapter.toLowerCase().includes(kw) ||
+          (q.note || "").toLowerCase().includes(kw);
+      });
+      document.getElementById("ref-count").textContent = rows.length;
+      document.getElementById("ref-tbody").innerHTML = rows.map(q => {
+        const [lbl, cls] = STATUS_LABEL[q.status] || ["OK", "tint-success text-[var(--success)]"];
+        const noteHtml = q.note ? `<div class="text-xs text-[var(--muted-foreground)] mt-1 leading-snug">${escapeHtml(q.note)}</div>` : "";
+        return `
+          <tr class="align-top">
+            <td class="py-2.5 pr-3 tabular-nums font-mono text-[var(--muted-foreground)]">${q.id}</td>
+            <td class="py-2.5 pr-3">
+              <div class="font-medium text-[var(--foreground)] leading-snug">${escapeHtml(q.q)}</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${escapeHtml(q.chapter)} · ${escapeHtml(q.source)}</div>
+            </td>
+            <td class="py-2.5 pr-3">
+              <div class="text-[var(--success)] font-medium leading-snug">${LETTERS[q.answer]}. ${escapeHtml(q.opts[q.answer])}</div>
+              ${noteHtml}
+            </td>
+            <td class="py-2.5 whitespace-nowrap">
+              <span class="inline-block text-xs font-medium px-2 py-0.5 rounded-full border ${cls}">${lbl}</span>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function exportCSV() {
+      const esc = s => `"${String(s || "").replace(/"/g, '""')}"`;
+      const header = ["STT", "Chuong", "CauHoi", "TraLoiA", "TraLoiB", "TraLoiC", "TraLoiD", "DapAnDung", "NoiDungDapAnDung", "TrangThai", "GhiChu"];
+      const lines = [header.map(esc).join(",")];
+      QUESTIONS.forEach(q => {
+        lines.push([
+          q.id, q.chapter, q.q, q.opts[0], q.opts[1], q.opts[2], q.opts[3],
+          LETTERS[q.answer], q.opts[q.answer], q.status, q.note
+        ].map(esc).join(","));
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "dap_an_250_cau_cnxhkh.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function startRandomExam(n) {
+      state.examSubsetIds = shuffleArr(QUESTIONS.map(q => q.id)).slice(0, n);
+      state.examAnswers = {};
+      state.examSubmitted = false;
+      state.currentIdx = 0;
+      document.getElementById("exam-result").classList.add("hidden");
+      startTimer();
+      renderQuiz();
+    }
+
+    // Bind events
+    document.querySelectorAll(".mode-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.mode = btn.dataset.mode;
+        if (state.mode === "exam" && !state.examStartedAt) startTimer();
+        if (state.mode !== "exam") state.examSubsetIds = null;
+        state.currentIdx = 0;
+        renderTabs();
+        if (state.mode === "reference") renderReference();
+        else renderQuiz();
+      });
+    });
+
+    ["sel-chapter", "sel-range", "sel-tag"].forEach(id => {
+      document.getElementById(id).addEventListener("change", e => {
+        const key = id.replace("sel-", "");
+        state[key] = e.target.value;
+        state.examSubsetIds = null;
+        state.examSubmitted = false;
+        state.currentIdx = 0;
+        renderQuiz();
+      });
+    });
+
+    document.getElementById("btn-shuffle-q").addEventListener("click", () => {
+      state.order = shuffleArr(state.order);
+      if (state.examSubsetIds) state.examSubsetIds = shuffleArr(state.examSubsetIds);
+      state.currentIdx = 0;
+      renderQuiz();
+    });
+
+    document.getElementById("btn-shuffle-opt").addEventListener("click", e => {
+      state.shuffleOpt = !state.shuffleOpt;
+      state.optOrders = {};
+      e.target.textContent = `Đảo ĐA: ${state.shuffleOpt ? "Bật" : "Tắt"}`;
+      saveState();
+      renderQuiz();
+    });
+
+    document.getElementById("btn-bookmark").addEventListener("click", () => {
+      const list = getFilteredList();
+      const q = list[state.currentIdx];
+      if (!q) return;
+      if (state.bookmarks[q.id]) delete state.bookmarks[q.id];
+      else state.bookmarks[q.id] = true;
+      saveState();
+      renderKPIs();
+      renderQuiz();
+    });
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      if (state.currentIdx > 0) { state.currentIdx--; renderQuiz(); }
+    });
+    document.getElementById("btn-next").addEventListener("click", () => {
+      const list = getFilteredList();
+      if (state.currentIdx < list.length - 1) { state.currentIdx++; renderQuiz(); }
+    });
+
+    document.getElementById("btn-clear-filter").addEventListener("click", () => {
+      state.chapter = "all"; state.range = "all"; state.tag = "all";
+      state.examSubsetIds = null;
+      document.getElementById("sel-chapter").value = "all";
+      document.getElementById("sel-range").value = "all";
+      document.getElementById("sel-tag").value = "all";
+      state.currentIdx = 0;
+      renderQuiz();
+    });
+
+    document.getElementById("btn-exam-30").addEventListener("click", () => startRandomExam(30));
+    document.getElementById("btn-exam-50").addEventListener("click", () => startRandomExam(50));
+    document.getElementById("btn-exam-submit").addEventListener("click", submitExam);
+    document.getElementById("btn-export-csv").addEventListener("click", exportCSV);
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      if (!confirm("Xóa toàn bộ tiến độ trả lời và đánh dấu để làm lại từ đầu?")) return;
+      state.answers = {};
+      state.examAnswers = {};
+      state.examSubmitted = false;
+      state.bookmarks = {};
+      state.optOrders = {};
+      state.currentIdx = 0;
+      saveState();
+      renderKPIs();
+      renderQuiz();
+    });
+
+    document.getElementById("btn-toggle-filters").addEventListener("click", () => {
+      document.getElementById("filter-body").classList.toggle("hidden");
+    });
+
+    document.getElementById("ref-search").addEventListener("input", renderReference);
+    document.getElementById("ref-filter").addEventListener("change", renderReference);
+
+    document.addEventListener("keydown", e => {
+      if (state.mode === "reference") return;
+      const tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "select" || tag === "textarea") return;
+      const list = getFilteredList();
+      if (!list.length) return;
+      const q = list[state.currentIdx];
+      const key = e.key.toLowerCase();
+      if (key === "arrowleft" && state.currentIdx > 0) {
+        state.currentIdx--; renderQuiz();
+      } else if (key === "arrowright" && state.currentIdx < list.length - 1) {
+        state.currentIdx++; renderQuiz();
+      } else if (key === "m") {
+        if (state.bookmarks[q.id]) delete state.bookmarks[q.id];
+        else state.bookmarks[q.id] = true;
+        saveState(); renderKPIs(); renderQuiz();
+      } else {
+        const idx = ["a", "b", "c", "d"].indexOf(key);
+        const numIdx = ["1", "2", "3", "4"].indexOf(key);
+        const pick = idx !== -1 ? idx : numIdx;
+        if (pick !== -1) {
+          handleAnswer(q, getOptOrder(q)[pick]);
+        }
+      }
+    });
+
+
+    // Theme handling (auto-detect system preference + toggle saved in localStorage)
+    const THEME_KEY = "cnxhkh_theme_v1";
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      const b = document.getElementById("btn-theme");
+      if (b) b.textContent = t === "dark" ? "☀️ Sáng" : "🌙 Tối";
+    }
+    let initTheme = "light";
+    try {
+      const savedT = localStorage.getItem(THEME_KEY);
+      if (savedT === "dark" || savedT === "light") initTheme = savedT;
+      else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) initTheme = "dark";
+    } catch (e) {}
+    applyTheme(initTheme);
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    });
+
+    populateChapters();
+    document.getElementById("btn-shuffle-opt").textContent = `Đảo ĐA: ${state.shuffleOpt ? "Bật" : "Tắt"}`;
+    renderKPIs();
+    renderTabs();
+    renderQuiz();
+  </script>
+</body>
+</html>
